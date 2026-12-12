@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  benchBars: '<path d="M20 23H60" fill="none"/><path fill="#a7dfff" d="M24 23V15H32V23Z"/><path fill="#7fa8ff" d="M36 23V10H44V23Z"/><path fill="currentColor" d="M48 23V4H56V23Z"/>',
   graphNodes: '<path d="M26 18L40 6 54 18 26 18M40 6V25" fill="none"/><circle cx="26" cy="18" r="5" fill="#70dfca"/><circle cx="40" cy="6" r="4" fill="#ffbf6e"/><circle cx="54" cy="18" r="5" fill="#adc4ff"/>',
   ballot: '<path d="M28 12H52L56 18V27H24V18Z" fill="#94e0d3"/><path d="M24 18H56" fill="none"/><rect x="31" y="2" width="18" height="15" rx="2" fill="white"/><path d="M36 9L39 12 45 6" fill="none" stroke="currentColor" stroke-width="3"/>',
   simGamepad: '<path d="M27 7H53L58 22L54 25L47 20H33L26 25L22 22Z" fill="#ffdc54"/><path d="M29 14H37M33 10V18" fill="none"/><circle cx="46" cy="15" r="2" fill="#558ddb"/><circle cx="51" cy="12" r="2" fill="#ef7163"/>',

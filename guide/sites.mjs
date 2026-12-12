@@ -9,6 +9,21 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  bench: site('Hachile Bench', '#2857ef', 'benchBars',
+    '查看 LiveBench 公开榜单，调整权重对比模型，或用 12 道中文题在浏览器里自测。',
+    'Explore LiveBench results, compare models with custom weights or grade responses to 12 Chinese questions locally.',
+    topic('/#leaderboard', '如何调整能力权重？', 'How do I customize the weights?', '权重设置|自定义分|调整模型权重|custom weights|weighted score',
+      '在模型榜单打开「权重设置」，拖动滑块后选择「应用权重」。设为零可跳过某一项，至少要保留一项。',
+      'Open the weight settings on the leaderboard and adjust the sliders. Set any weight to zero to skip it. Keep at least one positive weight.'),
+    topic('/#compare', '如何分享模型对比？', 'How do I share a model comparison?', '模型对比|对比链接|雷达图|compare models|radar chart',
+      '在榜单点加号选出 2 到 4 个模型，点击「开始对比」。复制对比链接后，别人打开就能看到你选的模型和权重。',
+      'Select two to four models with the plus buttons, then open the comparison. The share link includes the models and their weights.'),
+    topic('/#lab', '如何给模型做中文自测？', 'How do I run the Chinese test?', '自测题|中文题组|评测实验室|Chinese questions|test a model',
+      '复制全部题目发给模型，把返回的 12 项 JSON 数组粘回实验室，填写模型名称并查看评分。自测记录只保存在当前浏览器。',
+      'Send the questions to your model. Paste the 12-item JSON array into the lab, enter a model name and view the score. Results stay in this browser.'),
+    topic('/#method', '榜单成绩来自哪里？', 'Where do the public scores come from?', '数据来源|榜单分数|LiveBench|source data',
+      '默认榜单采用 LiveBench 2.0 的公开成绩。「评测说明」提供数据版本、评分方法和原始文件的下载入口。',
+      'The default scores come from LiveBench 2.0. See the methodology page for the snapshot date, scoring rules and source files.')),
   vote: site('Hachile Vote 社群投票', '#087b71', 'ballot',
     '发起单选或多选投票，把链接发给群友。参与者无需填写姓名。',
     'Create a single-choice or multiple-choice poll and share the link. Participants can vote without giving their names.',
