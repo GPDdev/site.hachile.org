@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  passkey: '<path fill="currentColor" d="M36 12H57V22H51V18H45V22H39V18H36Z"/><circle cx="28" cy="15" r="10" fill="#97e4d1"/><circle cx="28" cy="15" r="3" fill="#fff"/>',
   desktop: '<rect x="25" y="4" width="30" height="19" rx="3" fill="#c9d5fb"/><path d="M28 7H52V19H28Z" stroke="none" fill="currentColor"/><path d="M30 17L37 11 43 15 49 10" stroke="white" fill="none"/><path d="M35 26H45"/>',
   flag: '<path d="M30 23V4" stroke-width="4"/><path d="M31 5Q40 0 47 6Q52 10 60 6V17Q52 21 46 17Q38 13 31 17Z" fill="currentColor"/><path d="M39 8V13M48 11V16" stroke="white"/>',
   conductor: '<path d="M18 15L22 7 40 3 58 7 62 15 56 21H24Z" fill="currentColor"/><path fill="#182843" d="M22 18H58Q55 26 40 26Q25 26 22 18Z"/><path d="M25 16H55" stroke="#ffce54"/><circle cx="40" cy="10" r="3" fill="#ffce54" stroke="none"/>',
