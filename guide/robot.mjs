@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  museumPediment: '<path fill="#f3dfb1" d="M23 11L40 2L57 11V13H23ZM26 23H54V26H26Z"/><path d="M29 14V22M36 14V22M44 14V22M51 14V22" stroke="currentColor" stroke-width="4"/><circle cx="40" cy="8" r="2" fill="currentColor"/>',
   buildHelmet: '<path d="M21 22Q21 5 40 5Q59 5 59 22Z" fill="#ff9636"/><path d="M36 15V4Q40 2 44 4V15" fill="#ffc657"/><rect x="18" y="19" width="44" height="6" rx="3" fill="#ffbe49"/>',
   postCap: '<path fill="#2979c2" d="M18 13Q40 -7 62 13L56 22H24Z"/><path fill="#193d62" d="M23 20H57Q54 29 40 27Q26 29 23 20Z"/><rect x="33" y="8" width="14" height="10" rx="2" fill="#ffe8ad"/><path d="M34 10L40 14 46 10" fill="none" stroke-width="1.5"/>',
   benchBars: '<path d="M20 23H60" fill="none"/><path fill="#a7dfff" d="M24 23V15H32V23Z"/><path fill="#7fa8ff" d="M36 23V10H44V23Z"/><path fill="currentColor" d="M48 23V4H56V23Z"/>',
