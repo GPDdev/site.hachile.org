@@ -9,6 +9,12 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  opp: site('同济机会站 Tongji Opportunities', '#2262e8', 'oppCompass',
+    '查找科研、实习和海外交流机会，收藏项目，把截止日期加入日历。',
+    'Find research projects, internships and exchanges. Save opportunities and add deadlines to your calendar.',
+    topic('/?view=calendar', '如何把申请截止日加入日历？', 'How do I export a deadline?', '导出截止日|申请日历|deadline calendar|iCalendar',
+      '打开截止日历，点击项目右侧的日历图标，下载 .ics 文件后导入个人日历。没有明确截止日的项目只在机会列表中展示。',
+      'Open Deadlines and use the calendar icon to download an .ics file. Opportunities without a deadline appear only in the listings.')),
   room: site('同济空教室 Tongji Room', '#306f6d', 'deskLamp',
     '按校区和时段查找教室与图书馆自习空间，查看课表、现场空位和环境评价。',
     'Find a classroom or library study space by campus and time. Check timetables, reported availability and reviews.'),
