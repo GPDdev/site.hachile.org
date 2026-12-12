@@ -13,6 +13,7 @@ test('the directory defines the allowed origins, with a unique costume for each'
   const costumes = new Set();
   for (const [id, site] of Object.entries(sites)) {
     const svg = robot(site.outfit);
+    assert.ok(site.topics.length, 'Add a suggested question for ' + id);
     assert.doesNotMatch(svg, /undefined|<script/);
     costumes.add(svg);
     for (const topic of site.topics) {
