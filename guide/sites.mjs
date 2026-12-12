@@ -9,6 +9,15 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  build: site('Hachile Build', '#ef772c', 'buildHelmet',
+    '查看项目进度、路线图和更新记录，选择一项公开测试并反馈结果。',
+    'Track project milestones, explore the roadmap and try a public test task.',
+    topic('#roadmap', '怎么看项目的下一步计划？', 'Where can I see the project roadmap?', '项目进度|开发路线图|项目里程碑|milestones|project roadmap',
+      '打开路线图，按开发、测试和交付查看项目。点进项目卡片可以逐项查看已完成和待完成的里程碑。',
+      'Open the roadmap to see development, testing and shipped projects. Choose a card for its completed and upcoming milestones.'),
+    topic('#testing', '怎么参加项目测试？', 'How do I try a test task?', '测试任务|参与测试|反馈结果|test task|send feedback',
+      '选择一项测试，打开项目，按步骤对照预期结果。点「反馈结果」后，在邮件客户端或公开的 GitHub Issue 页面确认发送。',
+      'Pick a test, open the project and compare what happens with the expected result. Select Send feedback, then confirm in your email app or on the public GitHub issue page.')),
   bench: site('Hachile Bench', '#2857ef', 'benchBars',
     '查看 LiveBench 公开榜单，调整权重对比模型，或用 12 道中文题在浏览器里自测。',
     'Explore LiveBench results, compare models with custom weights or grade responses to 12 Chinese questions locally.',

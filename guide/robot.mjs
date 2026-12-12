@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  buildHelmet: '<path d="M21 22Q21 5 40 5Q59 5 59 22Z" fill="#ff9636"/><path d="M36 15V4Q40 2 44 4V15" fill="#ffc657"/><rect x="18" y="19" width="44" height="6" rx="3" fill="#ffbe49"/>',
   postCap: '<path fill="#2979c2" d="M18 13Q40 -7 62 13L56 22H24Z"/><path fill="#193d62" d="M23 20H57Q54 29 40 27Q26 29 23 20Z"/><rect x="33" y="8" width="14" height="10" rx="2" fill="#ffe8ad"/><path d="M34 10L40 14 46 10" fill="none" stroke-width="1.5"/>',
   benchBars: '<path d="M20 23H60" fill="none"/><path fill="#a7dfff" d="M24 23V15H32V23Z"/><path fill="#7fa8ff" d="M36 23V10H44V23Z"/><path fill="currentColor" d="M48 23V4H56V23Z"/>',
   graphNodes: '<path d="M26 18L40 6 54 18 26 18M40 6V25" fill="none"/><circle cx="26" cy="18" r="5" fill="#70dfca"/><circle cx="40" cy="6" r="4" fill="#ffbf6e"/><circle cx="54" cy="18" r="5" fill="#adc4ff"/>',
