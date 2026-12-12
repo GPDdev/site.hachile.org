@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  ballot: '<path d="M28 12H52L56 18V27H24V18Z" fill="#94e0d3"/><path d="M24 18H56" fill="none"/><rect x="31" y="2" width="18" height="15" rx="2" fill="white"/><path d="M36 9L39 12 45 6" fill="none" stroke="currentColor" stroke-width="3"/>',
   simGamepad: '<path d="M27 7H53L58 22L54 25L47 20H33L26 25L22 22Z" fill="#ffdc54"/><path d="M29 14H37M33 10V18" fill="none"/><circle cx="46" cy="15" r="2" fill="#558ddb"/><circle cx="51" cy="12" r="2" fill="#ef7163"/>',
   ricebowl: '<path fill="white" d="M22 15Q21 6 30 7Q38 -2 45 6Q56 3 58 15Z"/><path fill="#ff8855" d="M20 14H60Q55 29 40 29T20 14Z"/><path d="M32 19Q40 23 48 19" fill="none" stroke="white"/>',
   campusClock: '<path d="M29 24V11L40 2L51 11V24Z" fill="#f3ce85"/><path d="M25 12L40 2L55 12Z" fill="currentColor"/><circle cx="40" cy="18" r="6" fill="#fffdf5"/><path d="M40 14V18L43 20" fill="none" stroke-width="1.8"/>',

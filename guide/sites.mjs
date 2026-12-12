@@ -9,6 +9,15 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  vote: site('Hachile Vote 社群投票', '#087b71', 'ballot',
+    '发起单选或多选投票，把链接发给群友。参与者无需填写姓名。',
+    'Create a single-choice or multiple-choice poll and share the link. Participants can vote without giving their names.',
+    topic('/', '怎么在群里发起投票？', 'How do I start a group poll?', '发起投票|创建投票|分享投票|匿名投票|单选多选|create a poll|share a poll',
+      '填写投票主题和至少两个选项，选择单选或多选。创建后复制链接发到群里，群友打开链接就能投票。',
+      'Enter a question and at least two options. Choose single or multiple choice, create the poll and share its link with your group.'),
+    topic('/', '为什么看不到各选项的票数？', 'When can I see the results?', '票数隐藏|结果公布|投票结果|截止后可见|hidden results|poll results',
+      '发起人可以让大家实时查看票数，也可以选择结束后公布。后一种情况下，等投票结束再打开原链接查看结果。',
+      'The creator can show results immediately or wait until voting ends. If counts are hidden, open the same link after the poll closes.')),
   tjsim: site('同济大学模拟器 Tongji University Simulator', '#3456a2', 'simGamepad',
     '八个学期的像素校园游戏。选课、抢课、参加竞赛、谈恋爱和申请保研，探索 12 种结局。',
     'Play eight semesters of campus life, from course selection to graduation. Discover 12 endings.',
