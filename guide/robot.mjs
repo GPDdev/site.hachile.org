@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  ricebowl: '<path fill="white" d="M22 15Q21 6 30 7Q38 -2 45 6Q56 3 58 15Z"/><path fill="#ff8855" d="M20 14H60Q55 29 40 29T20 14Z"/><path d="M32 19Q40 23 48 19" fill="none" stroke="white"/>',
   campusClock: '<path d="M29 24V11L40 2L51 11V24Z" fill="#f3ce85"/><path d="M25 12L40 2L55 12Z" fill="currentColor"/><circle cx="40" cy="18" r="6" fill="#fffdf5"/><path d="M40 14V18L43 20" fill="none" stroke-width="1.8"/>',
   oppCompass: '<circle cx="40" cy="15" r="12" fill="#daedff"/><path d="M47 8L42 17 33 22 38 13Z" fill="#2865ee"/><path d="M47 8L42 17 38 13Z" fill="#ff8245"/>',
   lostLens: '<path d="M47 20L57 29" stroke="currentColor" stroke-width="7"/><circle cx="37" cy="14" r="11" fill="#a2dcff"/><path d="M31 14Q31 8 37 8" stroke="white" fill="none"/>',
