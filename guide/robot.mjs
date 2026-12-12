@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  postCap: '<path fill="#2979c2" d="M18 13Q40 -7 62 13L56 22H24Z"/><path fill="#193d62" d="M23 20H57Q54 29 40 27Q26 29 23 20Z"/><rect x="33" y="8" width="14" height="10" rx="2" fill="#ffe8ad"/><path d="M34 10L40 14 46 10" fill="none" stroke-width="1.5"/>',
   benchBars: '<path d="M20 23H60" fill="none"/><path fill="#a7dfff" d="M24 23V15H32V23Z"/><path fill="#7fa8ff" d="M36 23V10H44V23Z"/><path fill="currentColor" d="M48 23V4H56V23Z"/>',
   graphNodes: '<path d="M26 18L40 6 54 18 26 18M40 6V25" fill="none"/><circle cx="26" cy="18" r="5" fill="#70dfca"/><circle cx="40" cy="6" r="4" fill="#ffbf6e"/><circle cx="54" cy="18" r="5" fill="#adc4ff"/>',
   ballot: '<path d="M28 12H52L56 18V27H24V18Z" fill="#94e0d3"/><path d="M24 18H56" fill="none"/><rect x="31" y="2" width="18" height="15" rx="2" fill="white"/><path d="M36 9L39 12 45 6" fill="none" stroke="currentColor" stroke-width="3"/>',
