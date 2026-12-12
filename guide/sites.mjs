@@ -9,6 +9,18 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  room: site('同济空教室 Tongji Room', '#306f6d', 'deskLamp',
+    '按校区和时段查找教室与图书馆自习空间，查看课表、现场空位和环境评价。',
+    'Find a classroom or library study space by campus and time. Check timetables, reported availability and reviews.'),
+  relay: site('同济接力 Tongji Relay', '#08755d', 'relayPlane',
+    '从选课、科研到毕业去向，读同济同学写给下一届的经验。右上角的语言菜单可切换八种语言。',
+    'Read student guides about courses, research and life at Tongji. Choose one of eight languages at the top right.',
+    topic('#explore', '怎么查找课程经验？', 'How can I find course advice?', '经验接力|课程经验|专业筛选|course advice|student stories',
+      '在经验广场输入课程关键词，或点击筛选，选择年级、专业和课程。点文章右上角的书签，可以在本机收藏。',
+      'Search by keyword or filter by year, major and course. Tap the bookmark on a story to save it in this browser.'),
+    topic('#mine', '怎么投稿或撤回？', 'How do I submit or withdraw a story?', '接着写|经验投稿|撤回投稿|withdraw post|add your story',
+      '点「写经验」投稿，或在文章末尾点「接着写」。审核通过后才会公开。回到同一浏览器的「我的投稿」可以查看进度或撤回。',
+      'Choose Write or Add your story. Posts appear after review. Open My posts in the same browser to check the status or withdraw.')),
   site: site('The Hachile Project', '#287858', 'sprout',
     '这棵树收录了 Hachile 的个人站、作品、社群和档案。点树枝选分组，往下还能读到建站初衷和更新日志。',
     'Explore the Hachile network by branch, read its story and browse the release history.',

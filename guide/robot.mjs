@@ -1,5 +1,7 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  deskLamp: '<path d="M31 25H52M43 25L50 8 38 5" fill="none"/><path d="M29 4H40L44 16H23Z" fill="#f5d894"/><path d="M32 18L31 21M37 18L38 21"/>',
+  relayPlane: '<path d="M17 14L62 2 51 27 38 18 30 25 31 17Z" fill="#b6eddc"/><path d="M31 17L62 2 38 18 30 25Z" fill="#16856d"/>',
   speech: '<path d="M25 4H55Q60 4 60 9V17Q60 22 55 22H42L33 28V22H25Q20 22 20 17V9Q20 4 25 4Z" fill="#d7d1ff"/><path d="M31 13H32M40 13H41M49 13H50" stroke-width="4"/>',
   passkey: '<path fill="currentColor" d="M36 12H57V22H51V18H45V22H39V18H36Z"/><circle cx="28" cy="15" r="10" fill="#97e4d1"/><circle cx="28" cy="15" r="3" fill="#fff"/>',
   desktop: '<rect x="25" y="4" width="30" height="19" rx="3" fill="#c9d5fb"/><path d="M28 7H52V19H28Z" stroke="none" fill="currentColor"/><path d="M30 17L37 11 43 15 49 10" stroke="white" fill="none"/><path d="M35 26H45"/>',
