@@ -9,6 +9,18 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  ideas: site('Hachile Ideas 创意广场', '#996307', 'ideaBulb',
+    '浏览开发点子，为喜欢的创意投票，提交新想法或申请合作。',
+    'Browse project ideas, vote for your favorites, pitch a new idea or offer to help.',
+    topic('/#board', '怎样给创意投票？', 'How do I vote for an idea?', '创意投票|取消支持|想做哪个项目|vote for an idea|undo my vote',
+      '点创意卡片上的「投票」。每个浏览器对每个创意可投一票，再点一次可取消。右上角可以切换八种语言。',
+      'Choose Vote on a card. You can vote once per idea in each browser. Click again to undo it. The language selector is at the top right.'),
+    topic('/#submit', '怎么提交开发点子？', 'How can I pitch a project?', '创意投稿|提交新创意|想提个点子|pitch an idea|submit a project idea',
+      '打开「提个创意」，写下标题和想解决的问题。昵称与联系方式选填，内容先交给站长审阅。',
+      'Choose Pitch an idea. Add a title and describe the problem. Contact details are optional. The owner reviews each submission privately.'),
+    topic('/#mine', '能撤回创意合作申请吗？', 'Can I withdraw my collaboration request?', '撤回创意|我的参与|创意合作申请|withdraw my pitch|withdraw a collaboration',
+      '用原来的浏览器打开「我的参与」，点开申请并确认撤回。清除网站数据后，将无法自行管理旧记录。',
+      'Use the original browser to open My activity. Select the request and confirm withdrawal. Clearing site data removes access to earlier records.')),
   build: site('Hachile Build', '#ef772c', 'buildHelmet',
     '查看项目进度、路线图和更新记录，选择一项公开测试并反馈结果。',
     'Track project milestones, explore the roadmap and try a public test task.',
