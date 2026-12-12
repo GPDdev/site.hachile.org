@@ -58,6 +58,15 @@ test('paraphrases and cross-site followups keep their subject and language', asy
   assert.doesNotMatch((await answer('我叫什么', { id: 'home' })).text, /小七/);
 });
 
+test('Graph explains the overlap threshold and links to participation controls', async () => {
+  const overlap = await answer('共同参与', { id: 'graph', lang: 0 });
+  assert.match(overlap.text, /3 个不同的浏览器密钥/);
+  assert.equal(overlap.sources[0].url, 'https://graph.hachile.org/#graph');
+  const withdraw = await answer('withdraw my contribution', { id: 'graph', lang: 1 });
+  assert.match(withdraw.text, /same browser/);
+  assert.equal(withdraw.sources[0].url, 'https://graph.hachile.org/#join');
+});
+
 test('use the active article and refuse unrelated results', () => {
   const doc = { path: 'posts/demo', url: 'https://blog.hachile.org/posts/demo/', title: '哲人王', text: '摘要 这篇文章讨论柏拉图的理想国，以及哲人王思想。' };
   assert.match(retrieve([doc], '这篇讲了什么', 'blog', '/posts/demo/', false)[0].text, /理想国/);
