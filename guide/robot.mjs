@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  lostLens: '<path d="M47 20L57 29" stroke="currentColor" stroke-width="7"/><circle cx="37" cy="14" r="11" fill="#a2dcff"/><path d="M31 14Q31 8 37 8" stroke="white" fill="none"/>',
   rosette: '<path fill="currentColor" d="M40 2l5 4 6-1 1 6 4 5-5 4-1 6-6-1-5 4-4-5-6 1-1-6-4-5 5-4 1-6 6 1Z"/><path d="M36 11v2m8-2v2m-10 3q6 9 12 0" stroke="white" fill="none"/>',
   deskLamp: '<path d="M31 25H52M43 25L50 8 38 5" fill="none"/><path d="M29 4H40L44 16H23Z" fill="#f5d894"/><path d="M32 18L31 21M37 18L38 21"/>',
   relayPlane: '<path d="M17 14L62 2 51 27 38 18 30 25 31 17Z" fill="#b6eddc"/><path d="M31 17L62 2 38 18 30 25Z" fill="#16856d"/>',
