@@ -9,6 +9,15 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  campus: site('Hachile Campus 虚拟校园', '#103e36', 'campusClock',
+    '沿山海间的六个校区探索 Gunpowder 的个人主页。120 处地标都有中英文名，可以按建筑、景观或个人站点查找。',
+    'Explore Gunpowder’s homepage across six districts. Browse 120 landmarks by name in English or Chinese, or filter for personal sites.',
+    topic('#plan/all', '校园平面图在哪里？', 'Where is the campus plan?', '下载校园地图|总平面图|鸟瞰图|campus map|download map',
+      '点左上角的「平面图」查看全校，选校区放大。左下角的下载按钮可保存带中英文编号索引的 SVG 地图。',
+      'Select the plan at the top left, then pick a district to zoom in. Download the indexed bilingual SVG using the button at the bottom left.'),
+    topic('#art/library', '哪栋楼能读博客？', 'Which building has the blog?', '图书馆|找文章|个人网站入口|find the library',
+      '点击山海主校区的寰宇图书馆，选择「我的博客」。从知行工坊可以去开发站，从格物研究院可以去科研主页。',
+      'Open Meridian Library for the blog, Makers’ Terrace for development projects, or the Institute of Inquiry for research.')),
   opp: site('同济机会站 Tongji Opportunities', '#2262e8', 'oppCompass',
     '查找科研、实习和海外交流机会，收藏项目，把截止日期加入日历。',
     'Find research projects, internships and exchanges. Save opportunities and add deadlines to your calendar.',

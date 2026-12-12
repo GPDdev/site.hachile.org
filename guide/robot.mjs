@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  campusClock: '<path d="M29 24V11L40 2L51 11V24Z" fill="#f3ce85"/><path d="M25 12L40 2L55 12Z" fill="currentColor"/><circle cx="40" cy="18" r="6" fill="#fffdf5"/><path d="M40 14V18L43 20" fill="none" stroke-width="1.8"/>',
   oppCompass: '<circle cx="40" cy="15" r="12" fill="#daedff"/><path d="M47 8L42 17 33 22 38 13Z" fill="#2865ee"/><path d="M47 8L42 17 38 13Z" fill="#ff8245"/>',
   lostLens: '<path d="M47 20L57 29" stroke="currentColor" stroke-width="7"/><circle cx="37" cy="14" r="11" fill="#a2dcff"/><path d="M31 14Q31 8 37 8" stroke="white" fill="none"/>',
   rosette: '<path fill="currentColor" d="M40 2l5 4 6-1 1 6 4 5-5 4-1 6-6-1-5 4-4-5-6 1-1-6-4-5 5-4 1-6 6 1Z"/><path d="M36 11v2m8-2v2m-10 3q6 9 12 0" stroke="white" fill="none"/>',
