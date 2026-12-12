@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.22" src="https://img.shields.io/badge/version-1.22-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.22.1" src="https://img.shields.io/badge/version-1.22.1-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
 
 [访问网站](https://site.hachile.org/)
 
@@ -20,7 +20,7 @@
 - **根**：保留 Hachile 关于身份、连接、连续性与数字化的宗旨。
 - **年轮**：展示最近五次更新，使用原生折叠区域保留全部历史日志。
 
-页面仅使用 HTML、CSS 和本地 SVG，支持手机、键盘导航与减少动态效果的系统偏好，关闭 JavaScript 仍可完整浏览。
+目录主体使用 HTML、CSS 和本地 SVG，支持手机、键盘导航与减少动态效果的系统偏好，关闭 JavaScript 仍可完整浏览。
 
 ## 本地预览
 
@@ -30,7 +30,7 @@
 python -m http.server 8000
 ```
 
-打开 [本地预览](http://localhost:8000/)。没有构建步骤，也不需要运行时 JavaScript 或外部字体服务。
+打开 [本地预览](http://localhost:8000/)。目录没有构建步骤。站点助手只接受已收录站点的 HTTPS 来源，本地预览可用 Node.js 运行问答测试。
 
 ## 维护
 
@@ -45,6 +45,14 @@ python -m http.server 8000
 更新日志与 [Home](https://home.hachile.org/#changelog) 使用相同版本号和内容。新增网站时，将名称、简介和入口加入对应的 `.branch-sites`，并更新目录中的站点数量。新增日志放入 `.recent-releases`，超过五条的记录移入 `.history`，保留已有历史内容。
 
 发布前检查 320、390、768、1024 和 1440 像素宽度下的页面，确认没有横向溢出；检查四个树上入口、所有站点地址、图片加载，以及使用 Tab 和 Enter 展开历史记录的行为。GitHub Pages 从 `main` 分支根目录发布。
+
+### Hachi 站点助手
+
+各站在正文结束前引用同一份带 SHA-384 校验的 `/guide/embed-v1.js`。聊天窗口由 Site 的 `/guide/` 页面提供。新增站点时，先在 `guide/sites.mjs` 登记正式域名、双语简介、常见提问和来源，再在 `guide/robot.mjs` 配置装饰。复用首页的脚本标签，并在发布前运行 `node --test test/guide.test.mjs`。如果修改加载脚本，需同时更新各站的完整性校验值。
+
+提问在浏览器内处理。助手先用中英文样例匹配问题，按需读取 Terminal 的公开站点索引或 Status 的检查结果。设备上已有适用的浏览器语言模型时，可根据查到的原文组织回答。索引请求不附带对话、账号、表单内容或页面查询参数。
+
+同一浏览器中的对话存放在 Site 来源的 localStorage 中。打开助手或继续提问时，只读取最近 30 天内的 24 轮对话，并清理过期内容。点击垃圾桶并确认即可清空各站记录。禁用浏览器存储时仅在当前页面保留对话。
 
 ## 参与贡献
 

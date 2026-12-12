@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src https://terminal.hachile.org https://status.hachile.org; base-uri 'none'; form-action 'none'">
+  <title>Hachi</title>
+  <link rel="stylesheet" href="./guide.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <button id="launch" hidden></button>
+  <section id="panel" role="dialog" aria-labelledby="name" hidden>
+    <header>
+      <span id="avatar"></span>
+      <div class="identity"><strong id="name">Hachi</strong><span id="site"></span></div>
+      <button class="icon" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg></button>
+      <button class="icon" id="close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18L18 6"/></svg></button>
+    </header>
+    <div id="confirm" hidden>
+      <span></span><button id="cancel"></button><button id="clear"></button>
+    </div>
+    <div id="conversation" tabindex="0">
+      <div id="history"></div>
+      <div id="welcome"></div>
+      <div id="pending" role="status"></div>
+      <div id="announce" role="status"></div>
+    </div>
+    <footer>
+      <div id="prompts"></div>
+      <form>
+        <textarea rows="1" id="question" maxlength="400" autocomplete="off" spellcheck="false" autocorrect="off" enterkeyhint="send"></textarea>
+        <button class="icon" id="send" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+      </form>
+      <small id="notice"></small>
+    </footer>
+  </section>
+</body>
+</html>

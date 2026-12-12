@@ -1,0 +1,80 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { byOrigin, destination, sites } from '../guide/sites.mjs';
+import { robot } from '../guide/robot.mjs';
+import { answer, classify, retrieve } from '../guide/search.mjs';
+
+test('the directory defines the allowed origins, with a unique costume for each', () => {
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const origins = [...html.matchAll(/class="site-link" href="(.*?)"/g)].map(match => new URL(match[1]).origin);
+  assert.deepEqual(new Set(byOrigin.keys()), new Set(['https://site.hachile.org', ...origins]));
+  const costumes = new Set();
+  for (const [id, site] of Object.entries(sites)) {
+    const svg = robot(site.outfit);
+    assert.doesNotMatch(svg, /undefined|<script/);
+    costumes.add(svg);
+    for (const topic of site.topics) {
+      assert.ok(byOrigin.has(new URL(destination(id, topic.path)).origin));
+    }
+  }
+  assert.equal(costumes.size, byOrigin.size);
+  const hash = createHash('sha384').update(readFileSync(new URL('../guide/embed-v1.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n')).digest('base64');
+  assert.ok(html.includes('integrity="sha384-' + hash + '"'));
+});
+
+test('all bilingual suggested questions resolve to their own topic', async () => {
+  for (const [id, profile] of Object.entries(sites)) {
+    for (const lang of [0, 1]) {
+      const intro = await answer(lang ? 'What is this site?' : '这个网站是做什么的？', { id, lang });
+      assert.equal(intro.text, profile.about[lang], id);
+      for (const topic of profile.topics) {
+        const text = topic.questions[lang];
+        assert.equal(classify(text, id)?.topic, topic, text);
+      }
+    }
+  }
+});
+
+test('paraphrases and cross-site followups keep their subject and language', async () => {
+  const turns = [];
+  const exchange = async (id, question, lang = 0) => {
+    const turn = { id, question, ...await answer(question, { id, turns, lang }) };
+    turns.push(turn);
+    return turn;
+  };
+  await exchange('home', '我叫小七');
+  await exchange('blog', '我喜欢轨道交通');
+  assert.match((await exchange('portal', '我叫什么？')).text, /小七/);
+  assert.match((await exchange('sky', '我对什么感兴趣？')).text, /轨道交通/);
+  const paper = await exchange('tjai', '想读论文进哪个群');
+  assert.match(paper.text, /689315680/);
+  assert.match((await exchange('dev', 'What did I ask on the previous site?', 1)).text, /想读论文/);
+  assert.match((await exchange('dev', "What's the group number?", 1)).text, /689315680/);
+  assert.equal((await exchange('dev', '链接呢')).sources[0].url, paper.sources[0].url);
+  assert.match((await exchange('bronymap', '别人能看到我的精确位置吗？')).text, /原始选点/);
+  assert.doesNotMatch((await answer('我叫什么', { id: 'home' })).text, /小七/);
+});
+
+test('use the active article and refuse unrelated results', () => {
+  const doc = { path: 'posts/demo', url: 'https://blog.hachile.org/posts/demo/', title: '哲人王', text: '摘要 这篇文章讨论柏拉图的理想国，以及哲人王思想。' };
+  assert.match(retrieve([doc], '这篇讲了什么', 'blog', '/posts/demo/', false)[0].text, /理想国/);
+  assert.equal(retrieve([doc], '微积分', 'blog', '/', false).length, 0);
+});
+
+test('fetches only public indexes, never the query, personal history or an off-site link', async () => {
+  const before = globalThis.fetch;
+  const requests = [];
+  globalThis.fetch = async (url, options) => {
+    requests.push([url, options.credentials]);
+    return Response.json([{ title: 'Example', text: '秘密测试词', url: 'https://example.org/', path: 'bad' }]);
+  };
+  try {
+    const result = await answer('秘密测试词', { id: 'gallery', turns: [{ question: 'private', name: 'Bob', sources: [] }] });
+    assert.deepEqual(result.sources, []);
+    assert.deepEqual(requests, [['https://terminal.hachile.org/data/gallery.json', 'omit']]);
+  } finally {
+    globalThis.fetch = before;
+  }
+});
