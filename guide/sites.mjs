@@ -9,6 +9,15 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  tjsim: site('同济大学模拟器 Tongji University Simulator', '#3456a2', 'simGamepad',
+    '八个学期的像素校园游戏。选课、抢课、参加竞赛、谈恋爱和申请保研，探索 12 种结局。',
+    'Play eight semesters of campus life, from course selection to graduation. Discover 12 endings.',
+    topic('/', '模拟器里怎么抢课？', 'How do I get a popular class in the simulator?', '抢课指针|热门课|补选|course rush|popular class',
+      '选中标注「抢课」的课程，等白色指针进入绿色区域时点击抢课或按空格键。也可以抽签，落选后可以补选。',
+      'Pick a course marked Rush. Click or press Space when the pointer reaches green. You can also draw lots or choose a backup if you miss.'),
+    topic('/en/', '模拟器切换语言后进度还在吗？', 'Does the simulator keep my save when I switch languages?', '八种语言|模拟器存档|game progress|save game',
+      '点击游戏右上角的地球图标切换语言。同一浏览器内的八种语言共用进度和结局图鉴。清除网站数据会丢失存档。',
+      'Use the globe button at the top right. All eight languages share your progress and endings in the same browser. Clearing site data removes the save.')),
   campus: site('Hachile Campus 虚拟校园', '#103e36', 'campusClock',
     '沿山海间的六个校区探索 Gunpowder 的个人主页。120 处地标都有中英文名，可以按建筑、景观或个人站点查找。',
     'Explore Gunpowder’s homepage across six districts. Browse 120 landmarks by name in English or Chinese, or filter for personal sites.',
