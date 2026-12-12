@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.39.3" src="https://img.shields.io/badge/version-1.39.3-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.39.4" src="https://img.shields.io/badge/version-1.39.4-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
 
 [访问网站](https://site.hachile.org/)
 
@@ -47,6 +47,8 @@ python -m http.server 8000
 发布前检查 320、390、768、1024 和 1440 像素宽度下的页面，确认没有横向溢出；检查四个树上入口、所有站点地址、图片加载，以及使用 Tab 和 Enter 展开历史记录的行为。GitHub Pages 从 `main` 分支根目录发布。
 
 ### Hachi 站点助手
+
+UniGun 内的助手只展示校园工作台和应用中心收录站点的对话与链接。其他站点的历史仍保存在原浏览器中。调整 UniGun 应用目录时，请同步核对 `guide/sites.mjs` 的 `studentSites`。
 
 各站在正文结束前引用同一份带 SHA-384 校验的 `/guide/embed-v1.js`。聊天窗口由 Site 的 `/guide/` 页面提供。新增站点时，先在 `guide/sites.mjs` 登记正式域名、双语简介、常见提问和来源，再在 `guide/robot.mjs` 配置装饰。复用首页的脚本标签，并在发布前运行 `node --test test/guide.test.mjs`。如果修改加载脚本，需同时更新各站的完整性校验值。
 

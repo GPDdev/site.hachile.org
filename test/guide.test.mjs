@@ -2,9 +2,26 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { byOrigin, destination, sites } from '../guide/sites.mjs';
+import { byOrigin, destination, sites, visibleToGuide } from '../guide/sites.mjs';
 import { robot } from '../guide/robot.mjs';
 import { answer, classify, retrieve } from '../guide/search.mjs';
+
+test('UniGun limits history, follow-ups and links to student apps only', async () => {
+  const turn = { id: 'team', subject: 'team', sources: [{ url: 'https://team.hachile.org/' }] };
+  assert.ok(visibleToGuide('unigun', turn));
+  for (const key of ['home', 'blog', 'groups', 'dev', 'status', 'pony', 'bronymap']) {
+    assert.ok(!visibleToGuide('unigun', { ...turn, id: key }));
+    assert.ok(!visibleToGuide('unigun', { ...turn, subject: key }));
+    assert.ok(!visibleToGuide('unigun', { ...turn, sources: [{ url: 'https://' + key + '.hachile.org/' }] }));
+  }
+  const blog = await answer('博客', { id: 'home' });
+  assert.equal(blog.subject, 'blog');
+  assert.equal((await answer('博客', { id: 'unigun' })).sources.length, 0);
+  const turns = [{ id: 'home', question: '博客', ...blog }];
+  assert.equal((await answer('链接呢', { id: 'unigun', turns })).subject, 'unigun');
+  assert.equal((await answer('链接呢', { id: 'home', turns })).subject, 'blog');
+  assert.equal((await answer('怎么创建 UniGun 账号？', { id: 'unigun' })).sources.length, 1);
+});
 
 test('the directory defines the allowed origins, with a unique costume for each', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');

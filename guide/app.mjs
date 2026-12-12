@@ -1,4 +1,4 @@
-import { byOrigin, sites } from './sites.mjs';
+import { byOrigin, sites, visibleToGuide } from './sites.mjs';
 import { robot } from './robot.mjs';
 
 const get = id => document.getElementById(id);
@@ -68,6 +68,7 @@ function draw() {
   history.replaceChildren();
   let previous;
   for (const turn of turns) {
+    if (!visibleToGuide(id, turn)) continue;
     if (previous !== turn.id) node(history, 'div', sites[turn.id].name, 'place');
     previous = turn.id;
     node(history, 'div', turn.question, 'bubble mine');

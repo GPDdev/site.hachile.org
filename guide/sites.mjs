@@ -250,8 +250,8 @@ export const sites = {
       '这里有校园设计、游戏截图和兴趣收藏。比如大一开学时设计的国豪书院院徽，以及玩过的 io 游戏。',
       'There are campus designs, game screenshots and personal collections, including a Guohao College emblem design and io games.')),
   unigun: site('UniGun Portal', '#117567', 'passkey',
-    'UniGun 是个人仪表盘。可以固定常用站点、记待办、看校园日程，或管理已授权站点的收藏。',
-    'UniGun is a personal dashboard for app shortcuts, tasks, campus events and synchronized bookmarks.',
+    'UniGun 是面向同济同学的校园工作台。你可以查活动、找队友、选自习地点，也可以固定常用应用、记待办和同步收藏。',
+    'UniGun is a dashboard for Tongji students. Find events, teammates and study spaces, pin apps, manage tasks and sync bookmarks.',
     topic('#account', '怎么创建 UniGun 账号？', 'How do I create a UniGun account?', '通行密钥|创建账号|UniGun 注册|passkey registration',
       '打开「账号与安全」，选择「创建账号」，填写昵称并按设备提示创建通行密钥。请保存一把备用密钥，丢失全部密钥后无法通过昵称找回账号。',
       'In Account and Security, select Create account, enter a display name and follow the passkey prompt. Keep a backup passkey. Your display name cannot recover your account.'),
@@ -496,6 +496,18 @@ export const sites = {
 
 export const hostFor = id => id === 'portal' ? 'hachile.org' : id + '.hachile.org';
 export const byOrigin = new Map(Object.keys(sites).map(id => ['https://' + hostFor(id), id]));
+
+// Match the UniGun student directory without deleting shared history from other sites.
+const studentSites = new Set(['unigun', 'events', 'tools', 'team', 'opp', 'club', 'lost', 'room',
+  'tjfood', 'relay', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
+export function visibleToGuide(id, turn) {
+  if (id !== 'unigun') return true;
+  if (!studentSites.has(turn.id ?? id) || !studentSites.has(turn.subject)) return false;
+  return turn.sources.every(source => {
+    try { return studentSites.has(byOrigin.get(new URL(source.url).origin)); }
+    catch { return false; }
+  });
+}
 
 export function destination(id, path = '/') {
   return Object.hasOwn(sites, path)

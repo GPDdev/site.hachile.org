@@ -1,4 +1,4 @@
-import { byOrigin, destination, hostFor, sites } from './sites.mjs';
+import { byOrigin, destination, hostFor, sites, visibleToGuide } from './sites.mjs';
 
 const words = text => text.normalize('NFKC').toLowerCase().match(/[\p{Script=Han}]+|[a-z0-9]+/gu) || [];
 const stop = new Set('a an the that on in from at to can do does what how of is i are my would where could tell me about please and there you for this which it'.split(' '));
@@ -255,7 +255,16 @@ async function compose(question, hits, turns, lang) {
   finally { session?.destroy(); }
 }
 
-export async function answer(question, { id, path = '/', lang = 0, turns = [] }) {
+export async function answer(question, options) {
+  const { id, lang = 0, turns = [] } = options;
+  if (id !== 'unigun') return findAnswer(question, options);
+  const result = await findAnswer(question, { ...options, turns: turns.filter(turn => visibleToGuide(id, turn)) });
+  if (visibleToGuide(id, result)) return result;
+  return { subject: id, text: lang ? 'I can help with campus apps, your account and saved items.'
+    : '这里可以咨询校园应用、账号管理和收藏同步。', sources: [] };
+}
+
+async function findAnswer(question, { id, path = '/', lang = 0, turns = [] }) {
   const last = turns.at(-1);
   const pick = (zh, en) => lang ? en : zh;
   const reply = (text, subject = id) => ({ text, subject, sources: [] });
