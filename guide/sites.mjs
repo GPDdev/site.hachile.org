@@ -9,6 +9,15 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  maywind: site('同济维权网', '#1255d5', 'maywindRadio',
+    '查阅同济学生的权益诉求、校方回应和后续进展，核对公开来源或通过五月风电台投稿。',
+    'Read about Tongji students’ concerns and the university’s responses, check public sources or share a story with Maywind Radio.',
+    topic('/#records', '怎么查看维权记录的进展？', 'How do I check the status of a Maywind case?', '维权记录|同济维权网|维权进展|maywind cases|student rights archive',
+      '在维权记录中选择主题和状态，或用关键词搜索。点开记录可查看详细情况和资料来源。',
+      'Filter the archive by topic and status or search by keyword. Open a record to read the details and check its sources.'),
+    topic('/', '如何向五月风电台投稿？', 'How can I submit a story to Maywind Radio?', '五月风电台|五月风投稿|维权投稿|maywind radio',
+      '点击「我要投稿」复制群号 1012612338，在 QQ 里申请入群。联系管理员前请遮盖个人信息。正式申诉请使用校方渠道。',
+      'Select Share a story and copy QQ group ID 1012612338. Redact personal details before contacting a moderator. Use university channels for formal appeals.')),
   muscle: site('同济健身网', '#507300', 'dumbbell',
     '同济薄肌俱乐部官网。查询四个校区的运动场馆，查看体育课程指南和健身技巧。',
     'Tongji Lean Muscle Club’s official site lists sports facilities, PE guides and fitness tips.',

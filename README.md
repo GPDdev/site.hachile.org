@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.41" src="https://img.shields.io/badge/version-1.41-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.42" src="https://img.shields.io/badge/version-1.42-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
 
 [访问网站](https://site.hachile.org/)
 
@@ -16,7 +16,7 @@
 
 这是 Hachile 站群的目录页，以一棵树串联个人身份、创作、社群和档案。纸色底纹、原创植物线稿和分枝式目录构成页面主体，静态页面托管在 GitHub Pages。
 
-- **枝叶**：50 个站点按四组分枝排列，树上的分组文字可直接跳转到相应目录。
+- **枝叶**：51 个站点按四组分枝排列，树上的分组文字可直接跳转到相应目录。
 - **根**：保留 Hachile 关于身份、连接、连续性与数字化的宗旨。
 - **年轮**：展示最近五次更新，使用原生折叠区域保留全部历史日志。
 
@@ -50,7 +50,9 @@ python -m http.server 8000
 
 UniGun 内的助手只展示校园工作台和应用中心收录站点的对话与链接。其他站点的历史仍保存在原浏览器中。调整 UniGun 应用目录时，请同步核对 `guide/sites.mjs` 的 `studentSites`。
 
-各站在正文结束前引用同一份带 SHA-384 校验的 `/guide/embed-v1.js`。聊天窗口由 Site 的 `/guide/` 页面提供。新增站点时，先在 `guide/sites.mjs` 登记正式域名、双语简介、常见提问和来源，再在 `guide/robot.mjs` 配置装饰。复用首页的脚本标签，并在发布前运行 `node --test test/guide.test.mjs`。如果修改加载脚本，需同时更新各站的完整性校验值。
+使用助手的站点在正文结束前引用同一份带 SHA-384 校验的 `/guide/embed-v1.js`。聊天窗口由 Site 的 `/guide/` 页面提供。新增站点时，先在 `guide/sites.mjs` 登记正式域名、双语简介、常见提问和来源，再在 `guide/robot.mjs` 配置装饰。复用首页的脚本标签，并在发布前运行 `node --test test/guide.test.mjs`。如果修改加载脚本，需同时更新各站的完整性校验值。
+
+同济维权网只在 Site 提供目录入口和双语说明，不在维权网页面嵌入跨站助手，也不加入 UniGun 应用目录。
 
 提问在浏览器内处理。助手先用中英文样例匹配问题，按需读取 Terminal 的公开站点索引或 Status 的检查结果。设备上已有适用的浏览器语言模型时，可根据查到的原文组织回答。索引请求不附带对话、账号、表单内容或页面查询参数。
 

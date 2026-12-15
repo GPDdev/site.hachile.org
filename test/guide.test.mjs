@@ -9,7 +9,7 @@ import { answer, classify, retrieve } from '../guide/search.mjs';
 test('UniGun limits history, follow-ups and links to student apps only', async () => {
   const turn = { id: 'team', subject: 'team', sources: [{ url: 'https://team.hachile.org/' }] };
   assert.ok(visibleToGuide('unigun', turn));
-  for (const key of ['home', 'blog', 'groups', 'dev', 'status', 'pony', 'bronymap']) {
+  for (const key of ['home', 'blog', 'groups', 'dev', 'status', 'pony', 'bronymap', 'maywind']) {
     assert.ok(!visibleToGuide('unigun', { ...turn, id: key }));
     assert.ok(!visibleToGuide('unigun', { ...turn, subject: key }));
     assert.ok(!visibleToGuide('unigun', { ...turn, sources: [{ url: 'https://' + key + '.hachile.org/' }] }));
