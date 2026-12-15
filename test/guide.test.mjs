@@ -9,11 +9,12 @@ import { answer, classify, retrieve } from '../guide/search.mjs';
 test('UniGun limits history, follow-ups and links to student apps only', async () => {
   const turn = { id: 'team', subject: 'team', sources: [{ url: 'https://team.hachile.org/' }] };
   assert.ok(visibleToGuide('unigun', turn));
-  for (const key of ['home', 'blog', 'groups', 'dev', 'status', 'pony', 'bronymap', 'maywind']) {
+  for (const key of ['home', 'blog', 'groups', 'dev', 'status', 'pony', 'bronymap', 'cloudsdale', 'maywind']) {
     assert.ok(!visibleToGuide('unigun', { ...turn, id: key }));
     assert.ok(!visibleToGuide('unigun', { ...turn, subject: key }));
     assert.ok(!visibleToGuide('unigun', { ...turn, sources: [{ url: 'https://' + key + '.hachile.org/' }] }));
   }
+  assert.equal((await answer('cloudsdale', {id:'unigun'})).sources.length, 0);
   const blog = await answer('博客', { id: 'home' });
   assert.equal(blog.subject, 'blog');
   assert.equal((await answer('博客', { id: 'unigun' })).sources.length, 0);
@@ -30,7 +31,7 @@ test('personal pages filter guide history and links without changing the directo
     assert.ok(!visibleToGuide(id, { ...project, id: 'sky', text: 'Earlier question' }));
     assert.ok(!visibleToGuide(id, { ...project, text: 'Discord discord.gg/R6hDRQgZ' }));
     assert.ok(!visibleToGuide(id, { ...project, text: '', sources: [{url: 'https://hachile.org/skyblue/'}] }));
-    for (const site of ['gallery', 'bronymap', 'sky']) {
+    for (const site of ['gallery', 'bronymap', 'sky', 'cloudsdale']) {
       assert.equal((await answer(site, {id})).sources.length, 0);
     }
     assert.equal((await answer('博客', {id})).subject, 'blog');
