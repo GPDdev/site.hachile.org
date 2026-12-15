@@ -9,6 +9,21 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  muscle: site('同济健身网', '#507300', 'dumbbell',
+    '同济薄肌俱乐部官网。查询四个校区的运动场馆，查看体育课程指南和健身技巧。',
+    'Tongji Lean Muscle Club’s official site lists sports facilities, PE guides and fitness tips.',
+    topic('/#venues', '怎么查场馆开放时间？', 'Where can I find gym hours?', '同济健身网|健身房开放时间|校园运动场馆|campus gym|sports facilities',
+      '在「运动场馆」选择校区和运动项目。点开卡片查看工作日与周末的开放时段，预约余量请到同济一网通办查询。',
+      'Choose a campus and sport under Facilities. Open a card for weekday and weekend hours. Check the university booking portal for availability.'),
+    topic('/', '怎么加入同济薄肌俱乐部？', 'How can I join the Tongji Lean Muscle Club?', '薄肌俱乐部群号|薄肌俱乐部 QQ|lean muscle club QQ',
+      '在同济健身网点击「加入俱乐部」，复制群号 1128552670，在 QQ 中搜索并申请加入。',
+      'Select Join the club, copy 1128552670 and request to join the group in QQ.')),
+  jstar: site('济星公社 J-Star Commune', '#6556ac', 'communeStar',
+    '济星公社的 QQ 群、Telegram 群和 Discord 服务器入口。',
+    'Find the J-Star Commune on QQ, Telegram and Discord.',
+    topic('/', '怎样加入济星公社？', 'How can I join J-Star Commune?', '济星公社群号|加入济星公社|join J-Star Commune',
+      '在济星公社官网复制 QQ 群号，或使用 Telegram 和 Discord 邀请链接加入。',
+      'Visit the J-Star Commune site to copy the QQ group ID or follow the Telegram or Discord invite.')),
   ideas: site('Hachile Ideas 创意广场', '#996307', 'ideaBulb',
     '浏览开发点子，为喜欢的创意投票，提交新想法或申请合作。',
     'Browse project ideas, vote for your favorites, pitch a new idea or offer to help.',
@@ -499,7 +514,7 @@ export const byOrigin = new Map(Object.keys(sites).map(id => ['https://' + hostF
 
 // Match the UniGun student directory without deleting shared history from other sites.
 const studentSites = new Set(['unigun', 'events', 'tools', 'team', 'opp', 'club', 'lost', 'room',
-  'tjfood', 'relay', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
+  'tjfood', 'relay', 'muscle', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
 export function visibleToGuide(id, turn) {
   if (id !== 'unigun') return true;
   if (!studentSites.has(turn.id ?? id) || !studentSites.has(turn.subject)) return false;

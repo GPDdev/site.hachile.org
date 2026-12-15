@@ -1,5 +1,7 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  dumbbell: '<path d="M15 15H65" stroke-width="5"/><path fill="#bcfa36" d="M20 7H27V23H20ZM53 7H60V23H53Z"/><path fill="currentColor" d="M27 4H33V26H27ZM47 4H53V26H47Z"/>',
+  communeStar: '<path d="M40 2L45 10 56 12 48 19 50 28 40 23 30 28 32 19 24 12 35 10Z" fill="#ffda62"/><path d="M19 5V12M15 9H23M61 14V21M57 18H65" stroke="currentColor"/>',
   ideaBulb: '<path d="M36 22V19A9 9 0 1 1 44 19V22Z" fill="#ffda46"/><path d="M36 25H44M40 21V15L37 12M40 15L43 12M25 12H21M55 12H59M29 4L26 1M51 4L54 1" fill="none"/>',
   museumPediment: '<path fill="#f3dfb1" d="M23 11L40 2L57 11V13H23ZM26 23H54V26H26Z"/><path d="M29 14V22M36 14V22M44 14V22M51 14V22" stroke="currentColor" stroke-width="4"/><circle cx="40" cy="8" r="2" fill="currentColor"/>',
   buildHelmet: '<path d="M21 22Q21 5 40 5Q59 5 59 22Z" fill="#ff9636"/><path d="M36 15V4Q40 2 44 4V15" fill="#ffc657"/><rect x="18" y="19" width="44" height="6" rx="3" fill="#ffbe49"/>',
