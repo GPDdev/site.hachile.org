@@ -23,6 +23,21 @@ test('UniGun limits history, follow-ups and links to student apps only', async (
   assert.equal((await answer('怎么创建 UniGun 账号？', { id: 'unigun' })).sources.length, 1);
 });
 
+test('personal pages filter guide history and links without changing the directory', async () => {
+  const project = { id: 'terminal', subject: 'dev', text: 'Brony Map', sources: [{url: 'https://dev.hachile.org/#projects'}] };
+  for (const id of ['home', '2', 'terminal']) {
+    assert.equal(visibleToGuide(id, project), id === 'terminal');
+    assert.ok(!visibleToGuide(id, { ...project, id: 'sky', text: 'Earlier question' }));
+    assert.ok(!visibleToGuide(id, { ...project, text: 'Discord discord.gg/R6hDRQgZ' }));
+    assert.ok(!visibleToGuide(id, { ...project, text: '', sources: [{url: 'https://hachile.org/skyblue/'}] }));
+    for (const site of ['gallery', 'bronymap', 'sky']) {
+      assert.equal((await answer(site, {id})).sources.length, 0);
+    }
+    assert.equal((await answer('博客', {id})).subject, 'blog');
+  }
+  assert.equal((await answer('gallery', {id: 'site'})).subject, 'gallery');
+});
+
 test('the directory defines the allowed origins, with a unique costume for each', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const origins = [...html.matchAll(/class="site-link" href="(.*?)"/g)].map(match => new URL(match[1]).origin);

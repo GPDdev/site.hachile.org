@@ -524,7 +524,23 @@ export const byOrigin = new Map(Object.keys(sites).map(id => ['https://' + hostF
 // Match the UniGun student directory without deleting shared history from other sites.
 const studentSites = new Set(['unigun', 'events', 'tools', 'team', 'opp', 'club', 'lost', 'room',
   'tjfood', 'relay', 'muscle', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
+const profilePages = new Set(['home', '2', 'terminal']);
+const separateSites = new Set(['sky', 'cloud', 'pony', 'ponylonia', 'furpony', 'bronymap', 'gallery']);
+const separateProfile = /小[马馬]|天[马馬]|[机機]器[马馬]|[画畫]廊|[云雲]中城|天蓝晨风|skyblue|pegasus|bluie|mornbreeze|\bsky\b|cloud\.hachile\.org|gallery|equestria|ponylonia|furpony|skyfilly|gunpowdertwi|r6hdrqgz|5331523714|2717887212|derpibooru|fimtale\.net/i;
+
+export function scopedGuide(id) {
+  return id === 'unigun' || profilePages.has(id);
+}
+
 export function visibleToGuide(id, turn) {
+  if (profilePages.has(id)) {
+    if (separateSites.has(turn.id) || separateSites.has(turn.subject)) return false;
+    const project = id === 'terminal' && turn.subject === 'dev' && turn.sources.length &&
+      turn.sources.every(source => source.url.startsWith('https://dev.hachile.org/'));
+    const text = [turn.question, turn.text, ...turn.sources.flatMap(s => [s.title, s.url])].join('\n');
+    if (separateProfile.test(text)) return false;
+    return !/brony|bronies|pon(?:y|ies)/i.test(project ? text.replace(/brony\s*map|fellow pony fans/gi, '') : text);
+  }
   if (id !== 'unigun') return true;
   if (!studentSites.has(turn.id ?? id) || !studentSites.has(turn.subject)) return false;
   return turn.sources.every(source => {

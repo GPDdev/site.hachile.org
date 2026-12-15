@@ -1,4 +1,4 @@
-import { byOrigin, destination, hostFor, sites, visibleToGuide } from './sites.mjs';
+import { byOrigin, destination, hostFor, scopedGuide, sites, visibleToGuide } from './sites.mjs';
 
 const words = text => text.normalize('NFKC').toLowerCase().match(/[\p{Script=Han}]+|[a-z0-9]+/gu) || [];
 const stop = new Set('a an the that on in from at to can do does what how of is i are my would where could tell me about please and there you for this which it'.split(' '));
@@ -257,9 +257,11 @@ async function compose(question, hits, turns, lang) {
 
 export async function answer(question, options) {
   const { id, lang = 0, turns = [] } = options;
-  if (id !== 'unigun') return findAnswer(question, options);
+  if (!scopedGuide(id)) return findAnswer(question, options);
   const result = await findAnswer(question, { ...options, turns: turns.filter(turn => visibleToGuide(id, turn)) });
   if (visibleToGuide(id, result)) return result;
+  if (id !== 'unigun') return { subject: id, text: lang ? 'Try asking about projects, research or student communities.'
+    : '可以问我开发项目、研究经历或校园社群。', sources: [] };
   return { subject: id, text: lang ? 'I can help with campus apps, your account and saved items.'
     : '这里可以咨询校园应用、账号管理和收藏同步。', sources: [] };
 }
