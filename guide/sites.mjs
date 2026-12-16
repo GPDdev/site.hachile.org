@@ -418,14 +418,9 @@ export const sites = {
       '在地图上找云中城，或从下面的入口直接过去。小屋里可以点画册、信箱和天蓝晨风。',
       'Select Cloudsdale on the map or use the link below. The room has a sketchbook, mailbox and Skyblue’s profile.')),
   cloudsdale: site('Cloudsdale', '#1877c8', 'cloudWings',
-    '这里是天蓝晨风和朋友们的八语主页，可以翻画册、逛站点、找社群。',
-    'Skyblue and friends share their artwork, sites and QQ groups in eight languages.',
-    topic('/sites/', '折叠的站点在哪里？', 'Where are the folded sites?', '云上站点|小马站点|折叠站点|pony sites',
-      '打开云上站点，可以查看小马主题站和 Gallery 的完整入口。',
-      'The Sites page lists the pony sites and Gallery.'),
-    topic('/groups/', '在哪里查看小马社群？', 'Where are the pony groups?', '小马群号|小马群聊|pony groups',
-      '在小马社群页面按原名或群号搜索，点击群号即可复制。',
-      'Search by original group name or QQ number, then select the number to copy it.')),
+    '看看我的另一面……', 'See another side of me…',
+    topic('/', '怎么去 Cloudsdale？', 'How do I open Cloudsdale?', 'Cloudsdale 首页|Cloudsdale homepage',
+      '看看我的另一面……', 'See another side of me…')),
   cloud: site('Cloudsdale Cottage', '#4871bd', 'cloud',
     '这里是天蓝晨风在云中城的小屋。画册、信箱和小天马都可以点开。',
     'Welcome to Skyblue’s room in Cloudsdale. Explore the sketchbook, mailbox and pony profile.',
@@ -534,14 +529,27 @@ export const byOrigin = new Map(Object.keys(sites).map(id => ['https://' + hostF
 const studentSites = new Set(['unigun', 'events', 'tools', 'team', 'opp', 'club', 'lost', 'room',
   'tjfood', 'relay', 'muscle', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
 const profilePages = new Set(['home', '2', 'terminal']);
-const separateSites = new Set(['cloudsdale', 'sky', 'cloud', 'pony', 'ponylonia', 'furpony', 'bronymap', 'gallery']);
+export const directoryPages = new Set(['site', 'status', 'groups']);
+export const hiddenSites = new Set(['sky', 'cloud', 'pony', 'ponylonia', 'furpony', 'bronymap', 'gallery']);
+const separateSites = new Set(['cloudsdale', ...hiddenSites]);
 const separateProfile = /小[马馬]|天[马馬]|[机機]器[马馬]|[画畫]廊|[云雲]中城|天蓝晨风|skyblue|pegasus|bluie|mornbreeze|\bsky\b|cloudsdale|cloud\.hachile\.org|gallery|equestria|ponylonia|furpony|skyfilly|gunpowdertwi|r6hdrqgz|5331523714|2717887212|derpibooru|fimtale\.net/i;
 
 export function scopedGuide(id) {
-  return id === 'unigun' || profilePages.has(id);
+  return id === 'unigun' || profilePages.has(id) || directoryPages.has(id);
 }
 
 export function visibleToGuide(id, turn) {
+  if (directoryPages.has(id)) {
+    if (hiddenSites.has(turn.id) || hiddenSites.has(turn.subject)) return false;
+    for (const source of turn.sources) {
+      let url;
+      try { url = new URL(source.url); } catch { return false; }
+      const target = byOrigin.get(url.origin);
+      if (hiddenSites.has(target) || (target === 'cloudsdale' && url.pathname !== '/')) return false;
+    }
+    const text = [turn.question, turn.text, ...turn.sources.flatMap(s => [s.title, s.url])].join('\n');
+    return !separateProfile.test(text.replace(/cloudsdale/gi, ''));
+  }
   if (profilePages.has(id)) {
     if (separateSites.has(turn.id) || separateSites.has(turn.subject)) return false;
     const project = id === 'terminal' && turn.subject === 'dev' && turn.sources.length &&

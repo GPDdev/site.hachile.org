@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { byOrigin, destination, sites, visibleToGuide } from '../guide/sites.mjs';
+import { byOrigin, destination, hiddenSites, hostFor, sites, visibleToGuide } from '../guide/sites.mjs';
 import { robot } from '../guide/robot.mjs';
 import { answer, classify, retrieve } from '../guide/search.mjs';
 
@@ -36,13 +36,31 @@ test('personal pages filter guide history and links without changing the directo
     }
     assert.equal((await answer('博客', {id})).subject, 'blog');
   }
-  assert.equal((await answer('gallery', {id: 'site'})).subject, 'gallery');
+  assert.equal((await answer('gallery', {id: 'sky'})).subject, 'gallery');
+});
+
+test('public directories only link to the Cloudsdale homepage', async () => {
+  for (const id of ['site', 'status', 'groups']) {
+    const intro = await answer('Cloudsdale', { id });
+    assert.equal(intro.text, '看看我的另一面……');
+    assert.deepEqual(intro.sources.map(s => s.url), ['https://cloudsdale.hachile.org/']);
+    for (const site of hiddenSites) {
+      assert.equal((await answer(hostFor(site), { id })).sources.length, 0, site);
+    }
+    assert.ok(!visibleToGuide(id, { subject: 'cloudsdale', sources: [{ url: 'https://cloudsdale.hachile.org/groups/' }] }));
+  }
 });
 
 test('the directory defines the allowed origins, with a unique costume for each', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const origins = [...html.matchAll(/class="site-link" href="(.*?)"/g)].map(match => new URL(match[1]).origin);
-  assert.deepEqual(new Set(byOrigin.keys()), new Set(['https://site.hachile.org', ...origins]));
+  const hidden = Object.keys(JSON.parse(readFileSync(new URL('../_data/hidden-sites.json', import.meta.url))));
+  assert.deepEqual(new Set(hidden), hiddenSites);
+  const counts = [...html.matchAll(/data-hidden-count="(\d+)">已隐藏 \1 个站点/g)].map(m => Number(m[1]));
+  assert.equal(counts.reduce((a,b) => a+b, 0), hidden.length);
+  assert.ok(html.includes((origins.length + hidden.length) + ' 个站点，'));
+  for (const site of hidden) assert.ok(!html.includes('href="https://' + hostFor(site) + '/'));
+  assert.deepEqual(new Set(byOrigin.keys()), new Set(['https://site.hachile.org', ...origins, ...hidden.map(id => 'https://' + hostFor(id))]));
   const costumes = new Set();
   for (const [id, site] of Object.entries(sites)) {
     const svg = robot(site.outfit);

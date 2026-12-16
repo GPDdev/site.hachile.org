@@ -1,4 +1,4 @@
-import { byOrigin, destination, hostFor, scopedGuide, sites, visibleToGuide } from './sites.mjs';
+import { byOrigin, destination, directoryPages, hostFor, scopedGuide, sites, visibleToGuide } from './sites.mjs';
 
 const words = text => text.normalize('NFKC').toLowerCase().match(/[\p{Script=Han}]+|[a-z0-9]+/gu) || [];
 const stop = new Set('a an the that on in from at to can do does what how of is i are my would where could tell me about please and there you for this which it'.split(' '));
@@ -217,11 +217,15 @@ async function checkStatus(lang) {
   const listed = data.sites.filter(item => byOrigin.has(new URL(item.url).origin));
   if (!listed.length) throw new Error('No checks');
   const issues = listed.filter(item => item.status !== 'up');
-  const names = issues.map(item => item.name).join(', ');
+  const hidden = data.hiddenCounts || { up: 0, down: 0 };
+  const total = listed.length + hidden.up + hidden.down;
+  const labels = issues.map(item => item.name);
+  if (hidden.down) labels.push(lang ? hidden.down + ' hidden' : hidden.down + ' 个隐藏站点');
+  const names = labels.join(', ');
   const time = new Date(data.checkedAt).toLocaleString(lang ? 'en-GB' : 'zh-CN', { timeZone: 'Asia/Shanghai', hour12: false });
   const text = lang
-    ? 'At ' + time + ' (Beijing time), ' + (names ? 'these sites needed attention: ' + names : 'all ' + listed.length + ' monitored sites were reachable.')
-    : '按北京时间 ' + time + ' 的检查记录，' + (names ? '异常或待检查的站点有 ' + names + '。' : listed.length + ' 个站点均可访问。');
+    ? 'At ' + time + ' (Beijing time), ' + (names ? 'these sites needed attention: ' + names : 'all ' + total + ' monitored sites were reachable.')
+    : '按北京时间 ' + time + ' 的检查记录，' + (names ? '异常或待检查的站点有 ' + names + '。' : total + ' 个站点均可访问。');
   return { text, subject: 'status', sources: [source('status', '#checks')] };
 }
 
@@ -258,6 +262,9 @@ async function compose(question, hits, turns, lang) {
 export async function answer(question, options) {
   const { id, lang = 0, turns = [] } = options;
   if (!scopedGuide(id)) return findAnswer(question, options);
+  if (directoryPages.has(id) && !visibleToGuide(id, { question, subject: namedSite(question), sources: [] })) {
+    return { subject: id, text: lang ? 'No public entry found.' : '没有找到公开条目。', sources: [] };
+  }
   const result = await findAnswer(question, { ...options, turns: turns.filter(turn => visibleToGuide(id, turn)) });
   if (visibleToGuide(id, result)) return result;
   if (id !== 'unigun') return { subject: id, text: lang ? 'Try asking about projects, research or student communities.'

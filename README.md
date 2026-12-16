@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.43.1" src="https://img.shields.io/badge/version-1.43.1-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.43.2" src="https://img.shields.io/badge/version-1.43.2-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
 
 [访问网站](https://site.hachile.org/)
 
@@ -20,7 +20,7 @@
 - **根**：保留 Hachile 关于身份、连接、连续性与数字化的宗旨。
 - **年轮**：展示最近五次更新，使用原生折叠区域保留全部历史日志。
 
-[Cloudsdale](https://cloudsdale.hachile.org/) 独立运行。7 个折叠站点的完整说明和入口位于[云上站点](https://cloudsdale.hachile.org/sites/)。隐藏清单 `[data-cloudsdale]` 仅保留名称和网址，供 Status 逐站巡检。折叠提示本身不计入站点数。
+目录在原位置用纯文字标记隐藏的站点数量，保留总计。新增或调整隐藏项时，同步检查 `_data/hidden-sites.json` 中用于巡检的域名和 `data-hidden-count` 计数。隐藏条目不生成链接，也不能从目录的站内助手中打开。
 
 目录主体使用 HTML、CSS 和本地 SVG，支持手机、键盘导航与减少动态效果的系统偏好，关闭 JavaScript 仍可完整浏览。
 
