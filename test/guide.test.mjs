@@ -40,7 +40,7 @@ test('personal pages filter guide history and links without changing the directo
 });
 
 test('public directories only link to the Cloudsdale homepage', async () => {
-  for (const id of ['site', 'status', 'groups']) {
+  for (const id of ['site', 'status', 'groups', 'graph']) {
     const intro = await answer('Cloudsdale', { id });
     assert.equal(intro.text, '看看我的另一面……');
     assert.deepEqual(intro.sources.map(s => s.url), ['https://cloudsdale.hachile.org/']);

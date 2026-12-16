@@ -337,8 +337,8 @@ export const sites = {
       '数学建模竞赛交流与组队群是 275358079。同济国豪竞赛信息交流与组队群是 612716470。',
       'The math modeling group is 275358079. The Guohao competition and team formation group is 612716470.')),
   graph: site('Hachile Graph', '#3359cb', 'graphNodes',
-    '在关系图谱或社群列表中按六个主题浏览 111 个公开 QQ 群。参与者可以自愿分享自己所在的群。',
-    'Browse 111 public QQ groups across six topics in the graph or list. Participants can choose to share which groups they belong to.',
+    '图谱中可以浏览 81 个公开 QQ 群。另有 30 个社群已隐藏，锁形标记仅显示数量。',
+    'Browse 81 public QQ groups in the graph or list. The lock shows the count of 30 hidden groups without revealing their details.',
     topic('#graph', '怎么在图谱中找群？', 'How do I find a group on the graph?', '社群列表|搜索群名|查看节点|关系图谱|find a group by name|group details',
       '输入群名搜索，点击图谱上的节点查看社群详情。想逐个浏览群名时，切换到「社群列表」。',
       'Search by name and select a node to see the group details. Switch to the list to browse group names.'),
@@ -529,7 +529,7 @@ export const byOrigin = new Map(Object.keys(sites).map(id => ['https://' + hostF
 const studentSites = new Set(['unigun', 'events', 'tools', 'team', 'opp', 'club', 'lost', 'room',
   'tjfood', 'relay', 'muscle', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
 const profilePages = new Set(['home', '2', 'terminal']);
-export const directoryPages = new Set(['site', 'status', 'groups']);
+export const directoryPages = new Set(['site', 'status', 'groups', 'graph']);
 export const hiddenSites = new Set(['sky', 'cloud', 'pony', 'ponylonia', 'furpony', 'bronymap', 'gallery']);
 const separateSites = new Set(['cloudsdale', ...hiddenSites]);
 const separateProfile = /小[马馬]|天[马馬]|[机機]器[马馬]|[画畫]廊|[云雲]中城|天蓝晨风|skyblue|pegasus|bluie|mornbreeze|\bsky\b|cloudsdale|cloud\.hachile\.org|gallery|equestria|ponylonia|furpony|skyfilly|gunpowdertwi|r6hdrqgz|5331523714|2717887212|derpibooru|fimtale\.net/i;
