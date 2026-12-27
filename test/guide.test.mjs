@@ -26,7 +26,7 @@ test('UniGun limits history, follow-ups and links to student apps only', async (
 
 test('personal pages filter guide history and links without changing the directory', async () => {
   const project = { id: 'terminal', subject: 'dev', text: 'Brony Map', sources: [{url: 'https://dev.hachile.org/#projects'}] };
-  for (const id of ['home', '2', 'terminal']) {
+  for (const id of ['home', '2', '3', 'terminal']) {
     assert.equal(visibleToGuide(id, project), id === 'terminal');
     assert.ok(!visibleToGuide(id, { ...project, id: 'sky', text: 'Earlier question' }));
     assert.ok(!visibleToGuide(id, { ...project, text: 'Discord discord.gg/R6hDRQgZ' }));

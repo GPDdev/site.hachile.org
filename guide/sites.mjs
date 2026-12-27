@@ -189,6 +189,15 @@ export const sites = {
     topic('#discussion', '这里和 Home 的讨论区互通吗？', 'Is this the same discussion board as Home?', '车站讨论区|车站留言|论坛入口|shared posts',
       '两边共用同一个讨论区。到第六站打开 Home，就能看到原来的帖子和回复。',
       'Yes. Stop six opens the Home board with the same posts and replies.')),
+  '3': site('Gunpowder Atlas', '#3869ff', 'atlasGlobe',
+    '在交互地球上看上海、香港和牛津的项目与手记，也可以按主题选文章。',
+    'Explore work and notes on an interactive globe or filter articles by topic.',
+    topic('/#current', '地球上的城市能打开什么？', 'What do the cities on the globe open?', '地球仪|城市标记|转动地球|globe|city markers',
+      '点上海看地铁换乘指南，点香港看港铁闸机调研，点牛津读游记。也可以拖动地球，或用方向键旋转。',
+      'Shanghai opens a metro planner, Hong Kong a fare gate study and Oxford a travel journal. Drag the globe or use the arrow keys.'),
+    topic('/writing/', '怎么筛选文章？', 'How do I filter articles?', '筛选文章|主题筛选|filter articles',
+      '在文章页选随笔或研究，再从右侧下拉菜单选择主题。选择全部即可恢复完整列表。',
+      'Select Notes or Studies and choose a topic from the menu. Select All to restore the full list.')),
   cv: site('CV', '#365db2', 'graduate',
     '这份简历按经历整理了教育背景、科研项目、技能、竞赛和荣誉。',
     'This CV covers education, research projects, skills, competitions and awards.',
@@ -531,7 +540,7 @@ export const byOrigin = new Map(Object.keys(sites).map(id => ['https://' + hostF
 // Match the UniGun student directory without deleting shared history from other sites.
 const studentSites = new Set(['unigun', 'events', 'tools', 'team', 'opp', 'club', 'lost', 'room',
   'tjfood', 'relay', 'muscle', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
-const profilePages = new Set(['home', '2', 'terminal']);
+const profilePages = new Set(['home', '2', '3', 'terminal']);
 export const directoryPages = new Set(['site', 'status', 'groups', 'graph']);
 export const hiddenSites = new Set(['sky', 'cloud', 'pony', 'ponylonia', 'furpony', 'bronymap', 'gallery']);
 const separateSites = new Set(['cloudsdale', ...hiddenSites]);
