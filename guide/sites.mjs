@@ -9,6 +9,18 @@ function site(name, color, outfit, about, english, ...topics) {
 }
 
 export const sites = {
+  ai: site('Hachile AI', '#245feb', 'aiBook',
+    '按四条学习路线动手练习，查找 AI 课程、论文和工具，也可以加入同济 AI 社群。',
+    'Practice with four learning paths, browse courses, papers and tools or join the Tongji AI community.',
+    topic('/#paths', '零基础怎么学 AI？', 'How do I start learning AI?', '学习路线|AI 入门|具身智能学习路线|learn AI|AI learning paths',
+      '从编程与数学开始，用 Python 分析第一份数据。掌握基础后，选机器学习、大模型与智能体或具身智能。每条路线有四个任务，进度保存在本机。',
+      'Start with code and math, then explore machine learning, agents or embodied AI. Progress on each path stays in this browser.'),
+    topic('/#library', '怎么找课程和论文？', 'How can I find a paper or course?', 'AI 资料库|检索课程|搜索论文|AI resources|course library',
+      '在资料库选择方向，或输入 PyTorch、VLA 等关键词。点击书签保存资料，通过 UniGun 可以同步收藏。',
+      'Select a topic or search for PyTorch or VLA. Use the bookmark to save a resource and connect UniGun to sync it.'),
+    topic('/#community', '在哪加入同济 AI 群？', 'How do I join Tongji AI?', '同济AI群号|同济人工智能社群|Tongji AI groups',
+      '点社群卡片复制群号，在 QQ 搜索对应群聊。社群官网也列出了各群用途。',
+      'Click a group to copy its number and search in QQ. The community site explains what each group is for.')),
   maywind: site('同济维权网', '#1255d5', 'maywindRadio',
     '查阅同济学生的权益诉求、校方回应和后续进展，核对公开来源或通过五月风电台投稿。',
     'Read about Tongji students’ concerns and the university’s responses, check public sources or share a story with Maywind Radio.',
@@ -539,7 +551,7 @@ export const byOrigin = new Map(Object.keys(sites).map(id => ['https://' + hostF
 
 // Match the UniGun student directory without deleting shared history from other sites.
 const studentSites = new Set(['unigun', 'events', 'tools', 'team', 'opp', 'club', 'lost', 'room',
-  'tjfood', 'relay', 'muscle', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
+  'tjfood', 'relay', 'muscle', 'ai', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
 const profilePages = new Set(['home', '2', '3', 'terminal']);
 export const directoryPages = new Set(['site', 'status', 'groups', 'graph']);
 export const hiddenSites = new Set(['sky', 'cloud', 'pony', 'ponylonia', 'furpony', 'bronymap', 'gallery']);

@@ -2,6 +2,7 @@
 const gear = {
   atlasGlobe: '<circle cx="40" cy="14" r="12" fill="#80caff"/><g fill="none" stroke-width="1.4" transform="rotate(18 40 14)"><ellipse cx="40" cy="14" rx="6" ry="12"/><path d="M28 14H52M30 8H50M30 20H50"/></g><circle cx="47" cy="10" r="3" fill="#ff6545"/>',
   cloudWings: '<path fill="#a5edf4" d="M30 24Q15 27 10 8L32 16M50 24Q65 27 70 8L48 16"/><path fill="#fff" d="M30 25a8 8 0 0 1 0-16 11 11 0 0 1 20 0 8 8 0 0 1 0 16Z"/>',
+  aiBook: '<path d="M20 7Q31 3 40 11Q49 3 60 7V23Q49 19 40 26Q31 19 20 23Z" fill="#a9d8ff"/><path d="M40 11V26M26 12L34 14M46 14L54 12" fill="none"/>',
   maywindRadio: '<path d="M27 11L49 2" fill="none"/><rect x="22" y="9" width="36" height="17" rx="4" fill="#ff713e"/><circle cx="33" cy="17.5" r="5" fill="#fff4d6"/><path d="M43 15H53M43 20H49" fill="none"/>',
   dumbbell: '<path d="M15 15H65" stroke-width="5"/><path fill="#bcfa36" d="M20 7H27V23H20ZM53 7H60V23H53Z"/><path fill="currentColor" d="M27 4H33V26H27ZM47 4H53V26H47Z"/>',
   communeStar: '<path d="M40 2L45 10 56 12 48 19 50 28 40 23 30 28 32 19 24 12 35 10Z" fill="#ffda62"/><path d="M19 5V12M15 9H23M61 14V21M57 18H65" stroke="currentColor"/>',
