@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.0" src="https://img.shields.io/badge/version-2.0-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.0.1" src="https://img.shields.io/badge/version-2.0.1-lightgrey"><img alt="Language: HTML and CSS" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS-orange"></div>
 
 [访问网站](https://site.hachile.org/)
 
@@ -50,7 +50,7 @@ python -m http.server 8000
 
 ### Hachi 站点助手
 
-Home 2.0 的访客可以问 Hachi 哪里能找到精选作品。Hachi 指向 Home 页内章节时会保留当前的语言和手机版路径。
+Home 2.0 的访客可以问 Hachi 哪里能找到精选作品。从门户或 Home 打开 Hachi 提供的 Home 链接时，会保留八种语言对应的路径和手机版路径。助手的对话使用中文或英语。
 
 UniGun 内的助手只展示校园工作台和应用中心收录站点的对话与链接。其他站点的历史仍保存在原浏览器中。调整 UniGun 应用目录时，请同步核对 `guide/sites.mjs` 的 `studentSites`。
 

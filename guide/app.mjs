@@ -78,8 +78,8 @@ function draw() {
       try { url = new URL(source.url); } catch { continue; }
       if (!byOrigin.has(url.origin) || url.username || url.password) continue;
       const link = node(history, 'a', local('查看 ', 'View ') + source.title, 'source');
-      if (id === 'home' && url.origin === origin && url.pathname === '/' &&
-          ['/en/', '/m/', '/m/en/'].includes(page)) {
+      if ((id === 'home' || id === 'portal') && url.origin === 'https://home.hachile.org' && url.pathname === '/' &&
+          /^\/(?:m\/)?(?:(?:fz|en|ja|ko|de|fr|it)\/)?$/.test(page)) {
         url.pathname = page;
       }
       link.href = url.href;
@@ -113,7 +113,7 @@ function draw() {
 function configure(data, sender) {
   page = typeof data.path === 'string' ? data.path.slice(0, 500) : '/';
   if (data.fragment?.startsWith('#/')) page += data.fragment.slice(0, 240);
-  const language = /^(en|de|fr|ja)\b/i.test(data.lang) ? 1 : 0;
+  const language = /^(en|de|fr|ja|ko|it)\b/i.test(data.lang) ? 1 : 0;
   if (id && language === lang) return;
   origin = sender;
   id = byOrigin.get(origin);
