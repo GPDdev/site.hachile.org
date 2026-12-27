@@ -78,6 +78,10 @@ function draw() {
       try { url = new URL(source.url); } catch { continue; }
       if (!byOrigin.has(url.origin) || url.username || url.password) continue;
       const link = node(history, 'a', local('查看 ', 'View ') + source.title, 'source');
+      if (id === 'home' && url.origin === origin && url.pathname === '/' &&
+          ['/en/', '/m/', '/m/en/'].includes(page)) {
+        url.pathname = page;
+      }
       link.href = url.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
