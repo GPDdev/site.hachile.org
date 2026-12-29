@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.2.4" src="https://img.shields.io/badge/version-2.2.4-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.2.5" src="https://img.shields.io/badge/version-2.2.5-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
 
 [翻看明信片](https://site.hachile.org/)　[写在背面](https://site.hachile.org/#purpose)　[站点索引](https://site.hachile.org/#directory)
 
@@ -42,6 +42,7 @@ python -m http.server 8000
 | `style.css` | 插画构图、邮票齿孔、航空信封边框、响应式布局和焦点样式 |
 | `postcards.js` | 翻页、邮票选择、手势、键盘操作与索引检索 |
 | `assets/` | WebP 插画与缩略图、纸飞机和邮戳 SVG、本地字体与授权文件 |
+| `guide/sites.mjs` | Hachi 的站点问答，包括 Home 精选内容的刷新方式 |
 | `CNAME` | GitHub Pages 自定义域名 |
 
 更新日志与 [Home](https://home.hachile.org/#changelog) 使用相同版本号和内容。新增网站时，将名称、简介和入口加入对应的 `.branch-sites`，并更新目录中的站点数量。新增日志放入 `.recent-releases`，超过五条的记录移入 `.history`，保留已有历史内容。
