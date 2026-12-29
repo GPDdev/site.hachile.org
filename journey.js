@@ -20,7 +20,7 @@
     return link;
   });
 
-  const clocks = ["06:20","09:45","14:10","17:42","19:30","22:18","00:00"];
+  const clocks = ["06:20","14:10","00:00"];
   function setScene(index) {
     if (index === current) return;
     if (current >= 0) {
@@ -294,109 +294,6 @@
     }
   }
 
-  function seaside(t) {
-    water(t,314,125,143,21,62);
-    birds(t,190,325,53,.86,"#fffdf1");
-    // A small two-sail dinghy and its wake, moving only within the window.
-    const k=phase(t/36+.29);
-    ctx.save();
-    ctx.translate(326+135*k,131+.45*sin(t*3));
-    ctx.globalAlpha=Math.min(1,14*k,12*(1-k));
-    stroke(-18,2,1,1,"#fffbea99",.55);
-    ctx.rotate(.04*sin(t*3));
-    shape(new Path2D("M-6 0 H6 L4 2 H-4Z"),"#294457");
-    shape(new Path2D("M0-12 V-1 H-5Z M1-9 L5-1 H1Z"),"#fff8dc");
-    ctx.restore();
-    // Steam from the cup.
-    for(let i=0;i<3;i++){
-      ctx.save();
-      ctx.lineWidth=.78+i*.29; ctx.lineCap="round";
-      ctx.strokeStyle="#fffcf4";
-      ctx.globalAlpha=.26+.1*sin(2*t+i);
-      ctx.beginPath();
-      for(let j=0;j<38;j++)ctx.lineTo(516+5*i+(j*.16)*sin(j*.22-2*t+i),253-j);
-      ctx.stroke(); ctx.restore();
-    }
-  }
-
-  function train(t) {
-    water(t,173,217,113,27,63);
-    for (const x of [506,559]) {
-      const light = .76+.16*sin(t*2);
-      glow(x,213,20,"#ffb242",light);
-      glow(x,213,8,"#fff48c",light);
-      ctx.save();
-      const beam=ctx.createLinearGradient(x,213,x+74,242);
-      beam.addColorStop(0,"#ffd38438"); beam.addColorStop(1,"#fff7cc00");
-      ctx.fillStyle=beam;
-      ctx.beginPath();
-      ctx.moveTo(x,210);ctx.lineTo(x+92,216);ctx.lineTo(x+78,261);ctx.lineTo(x,216);
-      ctx.fill();ctx.restore();
-    }
-    // Warm light rolls along the train windows and the rails.
-    for(let i=0;i<12;i++) {
-      const k=i/12;
-      glow(312+174*k,205-12*k,6+8*k,"#ffb343",.28+.24*sin(7*k-t*3));
-    }
-    const u=phase(t/3);
-    const rail=265+40*u*u;
-    const x=301+350*u;
-    stroke(x,rail,x+32,rail+8*u,"#ffe294b3",.75);
-    glow(x+32,rail+8*u,4,"#ffe0af",.7);
-    birds(t,212,325,88,.7,"#4b3443");
-  }
-
-  const flower=new Path2D("M0 0Q-7-3-3-7L0-6 2-8Q7-4 0 0");
-  function friends(t) {
-    for(const [x,y] of [[289,130],[459,142],[543,136]]) {
-      glow(x,y,49,"#ff902c",.43+.1*sin(t*2+x)+.035*sin(9*t));
-    }
-    // Small glowing insects gather in the shadow of the trees.
-    for(let i=0;i<32;i++){
-      const x=210+360*seed(i)+9*cos(t*.72+i*6.8);
-      const y=139+164*seed(i+17)+12*sin(t*.78+i);
-      const a=(.5+.5*sin(t*1.5+17*i))**2;
-      glow(x,y,4.6,"#ffd377",.75*a);
-      glow(x,y,1.5,"#fffebc",a);
-    }
-    for(let i=0;i<9;i++){
-      const k=phase(t/(9+3*seed(i))+seed(i));
-      ctx.save();
-      ctx.translate(373+300*seed(i+3)-k*130+20*sin(k*9+i),-5+k*380);
-      ctx.rotate(i+10*k); ctx.scale(.62,.62*sin(k*14));
-      shape(flower,i%2?"#ed7942":"#efb453"); ctx.restore();
-    }
-  }
-
-  const pane = new Path2D("M378 0H601V138H552Q528 102 433 124L422 164L378 137Z M622 0H640V157H622Z");
-  const screen = new Path2D("M446 137 Q476 126 532 134L530 218L440 213Z");
-  function rain(t) {
-    ctx.save();
-    ctx.clip(pane);
-    for(let i=0;i<145;i++) {
-      const u=phase(t*(1.65+seed(i)*1.6)+seed(i+42));
-      const x=378+seed(i+12)*279-20*u, y=-12+u*187;
-      stroke(x,y,x-1,y+6+seed(i+5)*11,"#b2cdff70",.28+seed(i)*.34);
-    }
-    for(let i=0;i<36;i++) {
-      const x=390+seed(i+22)*204;
-      const y=phase(seed(i)+t*(.05+.1*seed(i+3)))*160;
-      stroke(x,y,x-.5,y+3,"#f4efff96",.67);
-    }
-    ctx.restore();
-    ctx.save();
-    ctx.clip(screen);
-    for(let y=130;y<220;y+=2) stroke(432,y,534,y+2,"#10325c47",.54);
-    const scan=130+phase(t/4)*95;
-    stroke(434,scan,534,scan+1,"#b2fbff24",6);
-    const x=450+phase(t/10)*87;
-    ctx.fillStyle="#ffefde";
-    ctx.fillRect(x,148,1.5,5);ctx.fillRect(x-1.5,149.5,4.5,1.5);
-    ctx.restore();
-    glow(476,179,72,"#56d6e1",.13+.045*sin(4*t));
-    glow(299,137,42,"#ffaa48",.4+.05*sin(3*t));
-  }
-
   const stars=[[333,82],[356,72],[375,79],[404,60],[432,68],[420,87],[390,92],[375,79]];
   function observatory(t) {
     ctx.save();
@@ -432,7 +329,7 @@
     glow(570,223,43,"#ffb948",.49+.06*sin(2*t));
   }
 
-  const effects={morning, campus, blog:seaside, station:train, friends, os:rain, observatory};
+  const effects={morning, campus, observatory};
   function draw(t) {
     if(!ctx) return;
     ctx.clearRect(-1,-1,642,362);
@@ -447,8 +344,10 @@
   document.querySelector(".controls").hidden = false;
   root.classList.add("ready");
 
-  // Old bookmarks land on the final chapter and its link to Status.
-  if (/^#(purpose|changelog|directory|branch-[a-z]+)$/.test(location.hash)) {
+  // Keep bookmarks from the previous exhibition useful.
+  if (/^#(blog|station|os)$/.test(location.hash)) {
+    sections[0].scrollIntoView({ behavior:"instant" });
+  } else if (/^#(friends|purpose|changelog|directory|branch-[a-z]+)$/.test(location.hash)) {
     sections.at(-1).scrollIntoView({ behavior:"instant" });
   }
 })();

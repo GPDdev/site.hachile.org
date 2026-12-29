@@ -1,6 +1,6 @@
 @font-face {
   font-family: "Journey Song";
-  src: url("assets/titles.woff2") format("woff2");
+  src: url("assets/titles.woff2?v=three") format("woff2");
   font-weight: 600;
   font-display: swap;
 }
@@ -67,7 +67,7 @@ h1 img { width: 1.42em; height: auto; margin-right: .28em; }
   position: relative; isolation: isolate; scroll-snap-align: start; scroll-snap-stop: always;
   display: grid; align-items: center;
   min-height: 100vh; min-height: 100dvh;
-  padding: clamp(106px,15vh,200px) 9vw clamp(110px,15vh,198px) 8vw;
+  padding: clamp(94px,12vh,184px) 8vw;
   background: var(--base);
 }
 .art, .art img, .art canvas, .scene::before { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -79,22 +79,41 @@ h1 img { width: 1.42em; height: auto; margin-right: .28em; }
   background:
     linear-gradient(180deg,#08162699,transparent 22%,transparent 72%,#061120af),
     linear-gradient(270deg,#05112354,transparent 11%),
-    linear-gradient(90deg,var(--shade,#071527d9),#0814219f 23%,#08142154 40%,transparent 58%);
+    linear-gradient(90deg,var(--shade,#071527ed),#071528b0 32%,#07152889 47%,transparent 67%);
 }
 .copy { width: fit-content; max-width: 100%; position: relative; text-shadow: 0 2px 18px #09152648; }
-.signature { display: flex; width: fit-content; align-items: center; gap: .42em; color: var(--accent); font: clamp(34px,3.2vw,64px)/1.18 var(--hand); transform: rotate(-4deg); transform-origin: left; }
+.signature { display: flex; width: fit-content; align-items: center; gap: .42em; color: var(--accent); font: clamp(34px,min(3.2vw,6vh),64px)/1.18 var(--hand); transform: rotate(-4deg); transform-origin: left; }
 .signature svg { width: 1.02em; stroke-width: 2.3; margin-top: -.32em; }
-h2 { margin: .12em 0 .27em -.045em; font: 600 clamp(66px,7.2vw,146px)/1.25 var(--song); letter-spacing: .038em; }
-.copy p { font-size: clamp(16px,1.26vw,24px); line-height: 1.96; letter-spacing: .05em; text-shadow: 0 1px 6px #0a1520a8; }
-.places { display: flex; gap: clamp(22px,2.65vw,60px); margin-top: clamp(27px,4.4vh,56px); flex-wrap: wrap; }
-.places a, .all { position: relative; display: inline-flex; align-items: center; gap: .65em; font-size: clamp(16px,1.25vw,24px); letter-spacing: .08em; min-height: 46px; padding-block: .25em; transition: color .22s; }
-.places a { font-weight: 600; }
-.places a::before, .places a::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: currentColor; opacity: .58; }
-.places a::after { background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .32s; height: 2px; opacity: 1; }
-.places svg, .all svg { width: .9em; transition: transform .25s; }
+h2 { margin: .1em 0 .18em -.045em; font: 600 clamp(60px,min(5.65vw,10vh),123px)/1.24 var(--song); letter-spacing: .045em; }
+.copy p { font-size: clamp(15px,1.18vw,22px); line-height: 1.8; letter-spacing: .045em; text-shadow: 0 1px 6px #0a1520a8; }
+.places {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  column-gap: clamp(18px,1.68vw,42px);
+  width: clamp(524px,43.5vw,970px);
+  margin-top: clamp(22px,3.6vh,52px);
+}
+.places a, .all {
+  display: flex;
+  align-items: center;
+  gap: .58em;
+  position: relative;
+  font-size: clamp(15px,1.18vw,24px);
+  min-height: clamp(46px,5.9vh,78px);
+  padding-block: .34em;
+  letter-spacing: .045em;
+  transition: color .22s;
+}
+.places a { font-weight: 500; text-shadow: 0 1px 4px #071425bd; }
+.places a::before, .places a::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: currentColor; opacity: .28; }
+.places a::after { opacity: 1; background: var(--accent); transform-origin: left; transform: scaleX(0); transition: transform .3s; }
+.places svg { width: 1.08em; flex: none; color: var(--accent); stroke-width: 1.67; }
+.all svg { width: .9em; }
+.places svg, .all svg { transition: transform .25s; }
 .places a:is(:hover,:focus-visible) { color: var(--accent); }
 .places a:is(:hover,:focus-visible)::after { transform: scaleX(1); }
 .places a:is(:hover,:focus-visible) svg, .all:hover svg { transform: translate(2px,-3px); }
+
 .foot { position: absolute; bottom: var(--mast); inset-inline: var(--gutter); display: grid; align-items: center; grid-template-columns: 1fr auto 1fr; }
 .folio, .next { display: flex; align-items: center; }
 .folio { gap: 18px; font: 16px/1 var(--roman); font-variant-numeric: tabular-nums; }
@@ -108,48 +127,32 @@ h2 { margin: .12em 0 .27em -.045em; font: 600 clamp(66px,7.2vw,146px)/1.25 var(-
 .all::before { content: ""; height: 1px; width: 35px; background: currentColor; }
 .all:hover { color: var(--paper); }
 
-/* Different lettering and compositions for the garden, notebook, railway and CRT. */
 #morning { --x: 70%; --y: 58%; --base: #112a3e; }
-#morning h2 span { letter-spacing: -.29em; }
 #morning .signature svg { order: 1; transform: rotate(12deg); }
-#campus { --x: 74%; --base: #102f2b; --shade: #061f1dc9; --accent: #f6e9a0; }
-#campus .copy { display: grid; grid-template-columns: auto 1fr; align-items: center; padding-top: 20px; }
-#campus h2 { grid-column: 1; grid-row: 1/4; writing-mode: vertical-rl; font-size: clamp(60px,min(6vw,10vh),120px); letter-spacing: .1em; margin: 0 .55em 0 -.16em; }
+#campus { --x: 74%; --base: #102f2b; --shade: #061f1de6; --accent: #f6e9a0; }
+#campus .copy { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+#campus h2 { grid-column: 1; grid-row: 1/4; writing-mode: vertical-rl; font-size: clamp(60px,min(5.85vw,9vh),120px); letter-spacing: .09em; margin: 0 .54em 0 -.13em; }
 #campus .signature { align-self: end; margin-bottom: 10px; }
-#campus .places { margin-top: 12px; align-self: start; gap: 0 1.5em; }
-#blog { --x: 67%; --base: #1d2836; --accent: #ffe9a4; }
-#blog .signature::after { content: ""; position: absolute; height: .24em; bottom: -.05em; left: 24%; width: 78%; border-top: 2px solid currentColor; border-radius: 50%; transform: rotate(-1deg); }
-#station { --x: 77%; --base: #202536; --accent: #ffcd87; }
-#station .signature { font: 16px/1.5 var(--roman); letter-spacing: .24em; text-transform: uppercase; transform: none; }
-#station .signature svg { width: 31px; margin: 0 10px 0 0; }
-#station .places { position: relative; padding-top: 11px; }
-#station .places::before { content: ""; position: absolute; top: 0; left: .3em; right: .3em; height: 2px; background: linear-gradient(90deg,#ffe7b7 0 14%,#d08158 14% 85%,#ffe7b7 85%); }
-#station .places a::before { inset: -16px auto auto 0; height: 8px; width: 8px; border: 2px solid var(--gold); border-radius: 50%; background: #322942; opacity: 1; }
-#friends { --x: 74%; --base: #291d1a; --shade: #160f0be0; --accent: #ffd391; }
-#friends h2 { letter-spacing: .11em; }
-#os { --x: 72%; --base: #19152e; --shade: #100e26e0; --accent: #88f2dc; }
-#os .signature { transform: none; gap: .8em; font: 500 clamp(18px,1.5vw,30px)/1.2 ui-monospace, Consolas, monospace; }
-#os .signature svg { width: 1.6em; margin: 0; }
-#os h2 { font: 700 clamp(60px,6.5vw,130px)/1.35 "Microsoft YaHei",sans-serif; margin-top: .2em; }
-#os h2::after { display: inline-block; content: ""; width: .6em; height: .075em; background: var(--accent); margin-left: .08em; }
+#campus .places { margin-top: clamp(12px,2vh,30px); align-self: start; }
+#campus::before {
+  background: linear-gradient(#071a248c,transparent 23%,transparent 72%,#061120aa),
+    linear-gradient(90deg,#041d1dec,#061f1ed6 32%,#041e1bbf 57%,transparent 75%);
+}
 #observatory { --x: 69%; --base: #101731; --accent: #ffdd98; }
 #observatory .next svg { rotate: 180deg; }
-#observatory .copy p { font-family: "Songti SC",SimSun,serif; }
-#observatory h2 { letter-spacing: .14em; }
-
+#observatory .all { width: fit-content; }
 @media (max-width: 1160px) {
-  .scene { padding-left: 6.5vw; }
-  #campus h2 { margin-right: .34em; }
-  .places, #campus .places { gap: 10px 20px; }
-  #campus .copy p { font-size: 15px; }
+  .scene { padding-inline: 6vw; }
+  #campus h2 { margin-right: .32em; }
   .copy p { letter-spacing: .02em; }
 }
-@media (max-aspect-ratio: 6/5) {
-  .scene { padding-left: 5.5vw; }
-  #station { --x: 84%; }
-  .scene::before { background: linear-gradient(#06122899,transparent 21%,transparent 65%,#061224c9),linear-gradient(90deg,#061526d6,#06142586 38%,transparent 72%); }
+@media (min-width: 781px) and (max-width: 995px) and (min-aspect-ratio: 20/21) {
+  .scene { padding-inline: 5vw; }
+  .places { width: 475px; column-gap: 14px; }
+  .places a { font-size: 14px; }
+  .scene::before, #campus::before { background: linear-gradient(90deg,#061526e8,#061425a8 53%,transparent 87%); }
 }
-@media (max-width: 780px), (max-aspect-ratio: 19/20) {
+@media (max-width: 780px), (max-aspect-ratio: 20/21) {
   :root { --gutter: 6vw; --mast: max(22px,env(safe-area-inset-top)); }
   h1 { font-size: clamp(23px,5.8vw,31px); }
   h1 span { display: none; }
@@ -157,44 +160,33 @@ h2 { margin: .12em 0 .27em -.045em; font: 600 clamp(66px,7.2vw,146px)/1.25 var(-
   .dial svg { width: 21px; }
   .controls { gap: 10px; }
   .motion { width: 40px; height: 40px; }
-  .scene { padding: max(38svh,230px) var(--gutter) max(110px,13svh); align-items: end; }
-  .art { height: 76%; }
+  .scene { padding: max(26svh,142px) var(--gutter) max(94px,11.8svh); align-items: end; }
+  .art { height: 64%; }
   .art img { object-position: var(--x) 50%; }
-  .scene::before {
-    background:
-      linear-gradient(#051526aa,transparent 16%,transparent 31%,var(--base) 76%),
-      linear-gradient(0deg,var(--base) 26%,transparent 50%);
-  }
+  .scene::before, #campus::before { background: linear-gradient(#051526aa,transparent 16%,transparent 29%,var(--base) 64%); }
   #morning { --x: 76%; }
-  #campus { --x: 81%; }
-  #station { --x: 91%; }
-  #friends { --x: 85%; }
-  #os { --x: 78%; }
+  #campus { --x: 80%; }
+  #campus .art { height: 57%; }
+  #campus::before { background: linear-gradient(#051526aa,transparent 16%,transparent 26%,var(--base) 57%); }
   #observatory { --x: 91%; }
-  #observatory .art { height: 57%; }
-  #observatory::before { background: linear-gradient(#051526a8,transparent 15%,transparent 40%,var(--base) 57%); }
+  #observatory .art { height: 59%; }
+  #observatory::before { background: linear-gradient(#051526ab,transparent 16%,transparent 36%,var(--base) 59%); }
   .copy { width: 100%; }
-  .signature { font-size: clamp(28px,7.9vw,46px); }
-  h2, #campus h2, #os h2 { font-size: clamp(42px,12.6vw,88px); letter-spacing: .045em; margin: .12em 0 .24em -.045em; writing-mode: initial; }
-  .copy p, #campus .copy p { font-size: clamp(14px,3.55vw,19px); letter-spacing: 0; line-height: 1.9; }
-  .places, #campus .places { gap: 6px clamp(12px,5vw,34px); margin-top: clamp(16px,3svh,30px); }
-  .places a { min-height: 44px; gap: .44em; font-size: clamp(14px,3.8vw,19px); letter-spacing: .04em; }
-  #campus .copy { display: block; padding: 0; }
+  .signature { font-size: clamp(25px,7.1vw,46px); }
+  h2, #campus h2 { font-size: clamp(36px,10.25vw,76px); letter-spacing: .045em; margin: .11em 0 .18em -.045em; writing-mode: initial; }
+  .copy p { font-size: clamp(13px,3.5vw,19px); letter-spacing: 0; line-height: 1.75; text-wrap: pretty; }
+  .places, #campus .places { column-gap: 3vw; width: 100%; margin-top: clamp(12px,2.2svh,25px); }
+  .places a { font-size: clamp(13px,3.61vw,19px); min-height: clamp(42px,5.45svh,58px); letter-spacing: 0; gap: .4em; }
+  #campus .copy { display: block; }
   #campus .signature { margin-bottom: 0; }
-  #station .signature { font-size: 14px; }
-  #station .signature svg { width: 25px; }
-  #station .places { margin-top: 26px; }
-  #os .signature { font-size: 16px; }
-  #observatory { padding-top: max(30svh,180px); }
-  #observatory .places { gap: 4px 4vw; }
-  .all { margin-top: 14px; font-size: 14px; }
-  .all::before { width: 23px; }
-  .rail { right: 2px; top: 32%; }
-  .rail a { height: clamp(29px,4.05svh,40px); width: 36px; }
+  .all { margin-top: 17px; font-size: 14px; }
+  .all::before { width: 22px; }
+  .rail { right: 2px; top: 24%; }
+  .rail a { height: clamp(32px,4.55svh,44px); width: 36px; }
   .rail a::before { width: 5px; height: 5px; }
   .rail a::after { width: 15px; height: 15px; }
   .rail span { display: none; }
-  .foot { bottom: max(20px,env(safe-area-inset-bottom)); }
+  .foot { bottom: max(18px,env(safe-area-inset-bottom)); }
   .folio { gap: 9px; font-size: 13px; }
   .folio b { font-size: 22px; }
   .folio i { width: 28px; }
@@ -202,55 +194,82 @@ h2 { margin: .12em 0 .27em -.045em; font: 600 clamp(66px,7.2vw,146px)/1.25 var(-
   .next svg { width: 11px; }
   .terms { display: none; }
 }
+@media (max-width: 655px) {
+  .places svg { display: none; }
+  .places a { text-align: center; justify-content: center; }
+}
 @media (max-width: 370px) {
   :root { --gutter: 5vw; }
-  .copy p, #campus .copy p { font-size: 13px; }
-  #observatory .places { gap: 2px 12px; }
-  #observatory .places a { letter-spacing: 0; font-size: 13px; }
+  .places { column-gap: 2vw; }
+  .places a { font-size: 12.8px; }
 }
-@media (max-height: 690px) {
+@media (max-height: 730px) {
   :root { --mast: 13px; }
-  .scene { padding-bottom: 82px; }
+  .scene { padding-bottom: 94px; }
   .foot { bottom: 12px; }
-  .all { margin-top: 7px; }
+  .all { margin-top: 9px; }
 }
-@media (orientation: landscape) and (max-height: 580px) {
+@media (max-height: 680px) and (orientation: portrait) {
+  .places a { min-height: 39px; }
+  .copy p { display: none; }
+  .scene { padding-top: 22svh; }
+}
+@media (max-height: 730px) and (max-width: 559px) {
+  .scene { padding-bottom: 77px; }
+}
+@media (min-width: 560px) and (max-width: 780px) and (max-height: 810px) {
+  .scene { padding-top: 20svh; }
+  h2, #campus h2 { font-size: clamp(43px,7.5svh,60px); }
+  .signature { font-size: 31px; }
+  .copy p { font-size: 16px; }
+}
+@media (orientation: landscape) and (max-height: 600px) {
   :root { --gutter: 4vw; --mast: 8px; }
   h1 { font-size: 20px; }
   .motion { width: 37px; height: 37px; }
   .dial { font-size: 14px; }
   .rail { display: none; }
-  .art { height: 100%; }
-  #observatory .art { height: 100%; }
-  .scene, #observatory { padding: 60px 4vw 58px; align-items: center; }
-  .scene::before, #observatory::before { background: linear-gradient(#07152791,transparent 28%,transparent 72%,#0812229c),linear-gradient(90deg,#091326da, #09132678 42%,transparent 78%); }
+  .art, #campus .art, #observatory .art { height: 100%; }
+  .scene { padding: 55px 4vw 56px; align-items: center; }
+  .scene::before, #campus::before, #observatory::before { background: linear-gradient(#07152791,transparent 28%,transparent 72%,#0812229c),linear-gradient(90deg,#091326dd, #091326a6 53%,transparent 85%); }
+  .copy { width: min(68vw,580px); }
   .signature { font-size: 22px; }
-  h2, #campus h2, #os h2 { font-size: 43px; line-height: 1.1; margin: 4px 0 10px; }
-  .copy p, #campus .copy p { font-size: 13px; line-height: 1.6; }
-  .places, #campus .places, #station .places { margin-top: 10px; gap: 16px; padding: 0; }
-  .places a, .all { font-size: 13px; min-height: 36px; }
-  #station .places::before, #station .places a::before { display: none; }
-  .all { margin-top: 2px; }
+  h2, #campus h2 { font-size: 38px; line-height: 1.16; margin: 4px 0 5px; }
+  #campus .copy { display: block; }
+  #campus h2 { writing-mode: initial; }
+  #campus .signature { margin-bottom: 0; }
+  .copy p { font-size: 13px; line-height: 1.6; }
+  .places, #campus .places { margin-top: 6px; column-gap: 14px; width: 100%; }
+  .places a, .all { font-size: 13px; min-height: 35px; }
+  .places svg { display: none; }
+  .all { margin-top: 4px; }
   .foot { bottom: 4px; }
   .folio b { font-size: 20px; }
   .next { font-size: 12px; }
   .next svg { width: 10px; }
 }
-@media (orientation: landscape) and (max-height: 350px) {
-  #observatory { padding-block: 50px; }
-  #observatory h2 { font-size: 38px; }
+@media (orientation: landscape) and (max-height: 425px) {
+  .copy { width: min(72vw,560px); }
+  .copy p { display: none; }
+  .signature { position: absolute; right: 0; top: 9px; }
+  h2, #campus h2 { font-size: 32px; }
+  .places a, .all { min-height: 32px; }
 }
+@media (orientation: landscape) and (max-height: 350px) {
+  .scene { padding-block: 50px; }
+  h2, #campus h2 { font-size: 29px; }
+  .places a, .all { min-height: 31px; }
+}
+
 @keyframes arrive { from { opacity: 0; translate: 0 24px; } }
 @keyframes ink { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 -10% -10% -5%); } }
 @keyframes drift { 50% { translate: 0 6px; } }
-@keyframes cursor { 50% { opacity: .1; } }
 .ready:not(.still) .scene:not(.here):not(:focus-within) .copy { opacity: 0; }
 .ready:not(.still) .here .signature { animation: ink 1.05s ease-out both; }
 .ready:not(.still) .here h2 { animation: arrive .72s .06s both; }
 .ready:not(.still) .here .copy p { animation: arrive .7s .16s both; }
 .ready:not(.still) .here .places, .ready:not(.still) .here .all { animation: arrive .7s .24s both; }
 .ready:not(.still) .here .next svg { animation: drift 2s ease-in-out infinite; }
-.ready:not(.still) #os.here h2::after { animation: cursor 1.25s steps(2,end) infinite; }
 :root.still { scroll-behavior: auto; }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }

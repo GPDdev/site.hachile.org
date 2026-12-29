@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.4.8" src="https://img.shields.io/badge/version-2.4.8-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.4.9" src="https://img.shields.io/badge/version-2.4.9-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
 
 [开始漫游](https://site.hachile.org/)　[完整站点索引](https://status.hachile.org/#directory)　[更新日志](https://status.hachile.org/#changelog)
 
@@ -14,7 +14,13 @@
 
 ## 介绍
 
-一只橘猫在上海的屋顶醒来，午夜时分睡在望远镜旁。跟着它从早到晚，逛七幅插画里的校园、书房、列车、咖啡店和工作台。每一幕都通向三个相关站点。
+清晨，橘猫坐在上海的红瓦屋顶上。午后，梧桐叶落在校园湖面。到了午夜，橘猫在天文台的相册旁睡着了。上下翻过这三页插画，可以直接打开 42 个站点。
+
+| 页面 | 入口 |
+| --- | --- |
+| [我的各种主页](https://site.hachile.org/#morning) | 14 个，包含实验室、像素车站、地球仪、博客和个人作品 |
+| [同济相关](https://site.hachile.org/#campus) | 20 个，包含 UniGun 本站、应用中心的 18 个站点和同济维权网。同济模拟器只列一次 |
+| [我的其他站点](https://site.hachile.org/#observatory) | 8 个，包含论坛、社群、社群地图、友人簿、邮箱、日报、项目进度和机器人 |
 
 滚轮、触屏上下滑动、方向键和 Page Up / Page Down 都能翻页。手机上单指慢滑一小段也能翻页。放大文字后，超过一屏的章节可以逐行滚动阅读。点右边的圆点可以直达某一幕，右上角可以暂停动画。使用系统的减少动态效果设置时，动画默认暂停。关闭脚本也能滚动浏览和打开所有展品。
 
@@ -34,7 +40,7 @@ python -m http.server 8000
 
 | 文件 | 用途 |
 | --- | --- |
-| `index.html` | 七幕正文、精选入口和 Status 链接 |
+| `index.html` | 三页插画、分组链接和末页的 Status 入口 |
 | `style.css` | 原生纵向滚动吸附、插画裁切、排版及淡入动画 |
 | `journey.js` | 章节导航、时钟、键盘翻页、暂停和 Canvas 场景动画 |
 | `assets/` | WebP 插画、橘猫标志、本地字体与授权文件 |
@@ -42,7 +48,7 @@ python -m http.server 8000
 | `_data/hidden-sites.json` | 额外巡检清单，展示页不加载 |
 | `CNAME` | GitHub Pages 自定义域名 |
 
-更换展品时，先确认新地址属于公开站点。动效以插画左上角为原点，按 640 × 360 的坐标绘制，随图片的实际尺寸及 `object-position` 对齐。更换标题时请检查 `titles.woff2` 字体子集是否包含全部用字。
+更换入口时，先确认新地址属于公开站点，同步更新 `test/guide.test.mjs` 中的分组和顺序。动效以插画左上角为原点，按 640 × 360 的坐标绘制，随图片的实际尺寸及 `object-position` 对齐。更换标题时请检查 `titles.woff2` 字体子集是否包含全部用字。
 
 新增站点时，将名称、链接和描述加入 `_data/showcase.html` 的相应 `.branch-sites`，并更新总数。隐藏条目仅记录数量，保持 `data-hidden-count` 和隐藏清单一致。新版本和 [Home](https://home.hachile.org/) 使用同一条中文日志，`.recent-releases` 保留最新五条，其余移到 `.history`。保留 `#directory`、`#purpose`、`#changelog` 三个区块供 [Status 的同步脚本](https://github.com/GPDdev/status.hachile.org/blob/main/scripts/sync-showcase.mjs) 读取。展页只加载精选内容。
 

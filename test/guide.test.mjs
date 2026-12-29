@@ -96,16 +96,26 @@ test('the exhibition only links to public sites and ends with the Status index',
   const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   const data = readFileSync(new URL('../_data/showcase.html', import.meta.url), 'utf8');
   const scenes = page.match(/<section class="scene"[\s\S]*?<\/section>/g);
-  assert.equal(scenes.length, 7);
+  const groups = [
+    ['1','2','3','id','campus','cv','research','blog','dev','chat','os','terminal','museum','old'],
+    ['unigun','events','tools','team','opp','club','lost','room','tjfood','relay','muscle','ai','vote','ideas','bench','tjwild','ghc','tj','tjsim','maywind'],
+    ['forum','groups','graph','friends','mail','news','build','bot'],
+  ];
+  assert.equal(scenes.length, 3);
   assert.doesNotMatch(page, /class="site-link"|id="directory"|id="changelog"|type="search"/);
   assert.equal(page.split('https://status.hachile.org/').length, 2);
   assert.ok(scenes.at(-1).includes('href="https://status.hachile.org/#directory"'));
-  for (const scene of scenes) {
+  for (const [i, scene] of scenes.entries()) {
     const related = scene.match(/<div class="places">([\s\S]+?)<\/div>/)[1];
-    const sites = [...related.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1]));
-    assert.equal(new Set(sites.map(url => url.origin)).size, 3);
-    for (const url of sites) assert.ok(data.includes('class="site-link" href="' + url.origin + '/"'), url.href);
+    const urls = [...related.matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+    assert.deepEqual(urls, groups[i].map(id => 'https://' + id + '.hachile.org/'));
+    for (const url of urls) assert.ok(data.includes('class="site-link" href="' + url + '"'), url);
+    const next = scene.match(/class="next" href="#([^"]+)"/)[1];
+    assert.ok(scenes[(i + 1) % 3].includes('id="' + next + '"'));
   }
+  const studentApps = Object.keys(sites).filter(id => visibleToGuide('unigun', { id, subject: id, sources: [] }));
+  assert.deepEqual(new Set(groups[1]), new Set([...studentApps, 'maywind']));
+  for (const topic of sites.site.topics) assert.ok(page.includes('id="' + topic.path.slice(1) + '"'));
 });
 
 test('the directory defines the allowed origins, with a unique costume for each', () => {
