@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.4.5" src="https://img.shields.io/badge/version-2.4.5-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.4.6" src="https://img.shields.io/badge/version-2.4.6-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
 
 [开始漫游](https://site.hachile.org/)　[完整站点索引](https://status.hachile.org/#directory)　[更新日志](https://status.hachile.org/#changelog)
 
@@ -52,7 +52,7 @@ python -m http.server 8000
 
 在 Status 的「认识我」里打开 [Hachile ID](https://id.hachile.org/)，可以翻看五张身份卡。Hachi 在这个站点佩戴名牌，可直接定位到指定卡片。打开助手给出的本站链接时，当前语言和卡片锚点都会保留。
 
-在 Site 或 Home 问 Hachi 怎么申请友链、在哪里留言、如何反馈问题或使用 UniGun 登录，助手会给出 [Hachile Forum](https://forum.hachile.org/) 的对应分区或指南。论坛本身不加载 Hachi。原有的公开留言已移入论坛，删除旧帖请用发布时的浏览器打开 [Home 的旧留言管理](https://home.hachile.org/#discussion-archive)。从门户或 Home 打开 Hachi 提供的 Home 链接时，会保留八种语言对应的路径和手机版路径。助手的对话使用中文或英语。
+在 Site 或 Home 问 Hachi 怎么申请友链、在哪里留言、如何反馈问题或使用 UniGun 登录，助手会给出 [Hachile Forum](https://forum.hachile.org/) 的对应分区或指南。论坛本身不加载 Hachi。论坛作者可以在[我的帖子](https://forum.hachile.org/#/mine)删除自己的主题。原主页的公开留言已移入论坛，删除迁入的留言请用发布时的浏览器打开 [Home 的「管理我的留言」](https://home.hachile.org/#discussion-archive)。从门户或 Home 打开 Hachi 提供的 Home 链接时，会保留八种语言对应的路径和手机版路径。助手的对话使用中文或英语。
 
 UniGun 内的助手只展示校园工作台和应用中心收录站点的对话与链接。其他站点的历史仍保存在原浏览器中。调整 UniGun 应用目录时，请同步核对 `guide/sites.mjs` 的 `studentSites`。
 

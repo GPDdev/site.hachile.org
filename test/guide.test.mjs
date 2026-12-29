@@ -32,6 +32,7 @@ test('Site and Home direct visitors to the right forum board or the archive', as
     ['站点反馈', 'site feedback', '#/board/feedback'],
     ['自由讨论', 'forum chat', '#/board/chat'],
     ['论坛登录', 'forum guide', '#/guide'],
+    ['怎么删除自己的帖子？', 'How do I delete my own post?', '#/mine'],
   ];
   for (const id of ['home', 'id', 'site']) {
     for (const [zh, en, path] of cases) {
@@ -45,6 +46,7 @@ test('Site and Home direct visitors to the right forum board or the archive', as
   assert.equal(message.sources[0]?.url, 'https://home.hachile.org/#discussion');
   assert.match(message.text, /Hachile Forum.*旧留言/);
   const archive = await answer('怎么删除旧留言？', { id: 'site' });
+  assert.match(archive.text, /管理我的留言/);
   assert.equal(archive.sources[0]?.url, 'https://home.hachile.org/#discussion-archive');
 });
 
