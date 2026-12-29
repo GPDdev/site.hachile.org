@@ -1,5 +1,6 @@
 // Fixed, hand-drawn accessories. No visitor text is interpolated into this SVG.
 const gear = {
+  forumChat: '<path fill="#71dfbe" d="M25 4H54V19H39L30 26V19H25Z"/><path d="M32 10H47M32 14H40" fill="none"/><path fill="#ffbd59" d="M47 16Q42 10 47 9Q50 8 52 11Q55 7 58 10Q61 13 57 17L52 22Z"/>',
   atlasGlobe: '<circle cx="40" cy="14" r="12" fill="#80caff"/><g fill="none" stroke-width="1.4" transform="rotate(18 40 14)"><ellipse cx="40" cy="14" rx="6" ry="12"/><path d="M28 14H52M30 8H50M30 20H50"/></g><circle cx="47" cy="10" r="3" fill="#ff6545"/>',
   cloudWings: '<path fill="#a5edf4" d="M30 24Q15 27 10 8L32 16M50 24Q65 27 70 8L48 16"/><path fill="#fff" d="M30 25a8 8 0 0 1 0-16 11 11 0 0 1 20 0 8 8 0 0 1 0 16Z"/>',
   aiBook: '<path d="M20 7Q31 3 40 11Q49 3 60 7V23Q49 19 40 26Q31 19 20 23Z" fill="#a9d8ff"/><path d="M40 11V26M26 12L34 14M46 14L54 12" fill="none"/>',

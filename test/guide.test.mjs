@@ -9,7 +9,7 @@ import { answer, classify, retrieve } from '../guide/search.mjs';
 test('UniGun limits history, follow-ups and links to student apps only', async () => {
   const turn = { id: 'team', subject: 'team', sources: [{ url: 'https://team.hachile.org/' }] };
   assert.ok(visibleToGuide('unigun', turn));
-  for (const key of ['home', 'blog', 'groups', 'dev', 'status', 'pony', 'bronymap', 'cloudsdale', 'maywind']) {
+  for (const key of ['home', 'forum', 'blog', 'groups', 'dev', 'status', 'pony', 'bronymap', 'cloudsdale', 'maywind']) {
     assert.ok(!visibleToGuide('unigun', { ...turn, id: key }));
     assert.ok(!visibleToGuide('unigun', { ...turn, subject: key }));
     assert.ok(!visibleToGuide('unigun', { ...turn, sources: [{ url: 'https://' + key + '.hachile.org/' }] }));
@@ -22,6 +22,28 @@ test('UniGun limits history, follow-ups and links to student apps only', async (
   assert.equal((await answer('链接呢', { id: 'unigun', turns })).subject, 'unigun');
   assert.equal((await answer('链接呢', { id: 'home', turns })).subject, 'blog');
   assert.equal((await answer('怎么创建 UniGun 账号？', { id: 'unigun' })).sources.length, 1);
+});
+
+test('Site and Home direct visitors to the right forum board or the archive', async () => {
+  const cases = [
+    ['论坛', 'forum.hachile.org', ''],
+    ['主页留言', 'homepage messages', '#/board/home'],
+    ['申请友链', 'request a link exchange', '#/board/links'],
+    ['站点反馈', 'site feedback', '#/board/feedback'],
+    ['自由讨论', 'forum chat', '#/board/chat'],
+    ['论坛登录', 'forum guide', '#/guide'],
+  ];
+  for (const id of ['home', 'site']) {
+    for (const [zh, en, path] of cases) {
+      for (const [lang, q] of [zh, en].entries()) {
+        const result = await answer(q, { id, lang });
+        assert.equal(result.sources[0]?.url, 'https://forum.hachile.org/' + path, q);
+      }
+    }
+  }
+  const message = await answer('怎么留言？', { id: 'home' });
+  assert.equal(message.sources[0]?.url, 'https://home.hachile.org/#discussion');
+  assert.match(message.text, /Hachile Forum.*旧留言/);
 });
 
 test('personal pages filter guide history and links without changing the directory', async () => {

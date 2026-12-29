@@ -111,6 +111,7 @@ const siteNames = Object.entries(sites).flatMap(([id, profile]) => [
   [profile.name.toLowerCase(), id], [hostFor(id), id]
 ]).sort(([a], [b]) => b.length - a.length);
 const aliases = {
+  '论坛': 'forum',
   '个人主页': 'home', '博客': 'blog', '开发站': 'dev', '同济活动日历': 'events', '画廊': 'gallery',
   '科研站': 'research', '简历': 'cv', '工具站': 'tools', '站群目录': 'site', '状态站': 'status',
   '社群档案': 'groups', '云中城': 'cloud', '国豪野史': 'ghc', '同济野史': 'tjwild',
@@ -124,7 +125,7 @@ function namedSite(text) {
         (!/^[a-z]+$/.test(name) || new RegExp('\\b' + name + '\\b').test(lower))) return id;
     if (name === 'cv' && /\bcv\b/i.test(lower)) return id;
   }
-  const key = lower.match(/\b(blog|home|dev|research|news|gallery|tools|status|groups|bronymap|terminal|team|tjai|sky|mail)\b/);
+  const key = lower.match(/\b(forum|blog|home|dev|research|news|gallery|tools|status|groups|bronymap|terminal|team|tjai|sky|mail)\b/);
   if (key) return key[1];
   return Object.entries(aliases).find(([label]) => lower.includes(label))?.[1];
 }
@@ -330,7 +331,7 @@ async function findAnswer(question, { id, path = '/', lang = 0, turns = [] }) {
   const simple = plain.replace(/主要|究竟|到底|具体|[呢啊呀嘛吧]$/g, '').replace(/干嘛的?$/, '干什么的');
   if (overview.test(simple)) return { text: sites[id].about[lang], sources: [source(id)], subject: id };
   if (named && (/^(我想|请|可以|帮我|请帮我|带我|能不能)?(去|找|看|逛|打开|访问|怎么去|介绍|前往|进入|跳转到)(一下|看)?[^，。？]{1,16}$|^(how (can|do) i )?(open|visit|find|go to|take me to) /i.test(plain)
-      || plain.toLowerCase() === named || plain === '博客')) {
+      || plain.toLowerCase() === named || plain.toLowerCase() === hostFor(named) || plain === '博客' || /^(?:Hachile\s*)?论坛(?:入口|在哪里)?$/i.test(plain))) {
     return { text: sites[named].about[lang], sources: [source(named)], subject: named };
   }
   if (/(?:站点|网站|主页|这里|本站)的?(创建者|开发者|站长|作者|主人)是谁|谁(做|建|写|开发)的|谁是站长|who (built|made|created|runs) this/i.test(plain)) {

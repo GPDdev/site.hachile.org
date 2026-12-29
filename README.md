@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.2.11" src="https://img.shields.io/badge/version-2.2.11-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.3" src="https://img.shields.io/badge/version-2.3-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
 
 [翻看明信片](https://site.hachile.org/)　[写在背面](https://site.hachile.org/#purpose)　[站点索引](https://site.hachile.org/#directory)
 
@@ -17,10 +17,10 @@
 从上海的像素车站出发，翻看五张介绍个人网站的插画明信片。选一枚邮票或按左右方向键切换场景，手机上也可以左右滑动。点画面上的车票即可访问原站。
 
 - **写在背面**　读一封给访客的信，看看 Hachile 这个名字的由来。
-- **站点索引**　按四个分类浏览，或按名称、域名和简介搜索全部 47 个公开入口。
+- **站点索引**　按四个分类浏览，或按名称、域名和简介搜索全部 48 个公开入口。
 - **更新日志**　展开后显示最近五次更新，更早的记录保留在内层折叠区。运行情况由 [Status](https://status.hachile.org/) 提供。
 
-全站共收录 54 个站点。目录在原位置用纯文字标记隐藏的站点数量，保留总计。新增或调整隐藏项时，同步检查 `_data/hidden-sites.json` 中用于巡检的域名和 `data-hidden-count` 计数。隐藏条目不生成链接，也不能从目录的站内助手中打开。
+全站共收录 55 个站点。目录在原位置用纯文字标记隐藏的站点数量，保留总计。新增或调整隐藏项时，同步检查 `_data/hidden-sites.json` 中用于巡检的域名和 `data-hidden-count` 计数。隐藏条目不生成链接，也不能从目录的站内助手中打开。
 
 静态页面使用本地插画和字体，遵循系统的减少动态效果偏好。关闭 JavaScript 时，五张明信片和四组链接依次排列，仍可阅读、访问和展开日志。
 
@@ -42,7 +42,7 @@ python -m http.server 8000
 | `style.css` | 插画构图、邮票齿孔、航空信封边框、响应式布局和焦点样式 |
 | `postcards.js` | 翻页、邮票选择、手势、键盘操作与索引检索 |
 | `assets/` | WebP 插画与缩略图、纸飞机和邮戳 SVG、本地字体与授权文件 |
-| `guide/sites.mjs` | Hachi 的站点问答，包括 Home 精选内容的刷新方式 |
+| `guide/sites.mjs` | Hachi 的站点问答，包括 Home 精选内容的刷新方式和论坛分区入口 |
 | `CNAME` | GitHub Pages 自定义域名 |
 
 更新日志与 [Home](https://home.hachile.org/#changelog) 使用相同版本号和内容。新增网站时，将名称、简介和入口加入对应的 `.branch-sites`，并更新目录中的站点数量。新增日志放入 `.recent-releases`，超过五条的记录移入 `.history`，保留已有历史内容。
@@ -55,7 +55,7 @@ python -m http.server 8000
 
 ### Hachi 站点助手
 
-Home 2.0 的访客可以问 Hachi 哪里能找到精选作品。从门户或 Home 打开 Hachi 提供的 Home 链接时，会保留八种语言对应的路径和手机版路径。助手的对话使用中文或英语。
+在 Site 或 Home 问 Hachi 怎么申请友链、在哪里留言、如何反馈问题或使用 UniGun 登录，助手会给出 [Hachile Forum](https://forum.hachile.org/) 的对应分区或指南。论坛本身不加载 Hachi。从门户或 Home 打开 Hachi 提供的 Home 链接时，会保留八种语言对应的路径和手机版路径。助手的对话使用中文或英语。
 
 UniGun 内的助手只展示校园工作台和应用中心收录站点的对话与链接。其他站点的历史仍保存在原浏览器中。调整 UniGun 应用目录时，请同步核对 `guide/sites.mjs` 的 `studentSites`。
 
