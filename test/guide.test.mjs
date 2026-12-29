@@ -44,6 +44,8 @@ test('Site and Home direct visitors to the right forum board or the archive', as
   const message = await answer('怎么留言？', { id: 'home' });
   assert.equal(message.sources[0]?.url, 'https://home.hachile.org/#discussion');
   assert.match(message.text, /Hachile Forum.*旧留言/);
+  const archive = await answer('怎么删除旧留言？', { id: 'site' });
+  assert.equal(archive.sources[0]?.url, 'https://home.hachile.org/#discussion-archive');
 });
 
 test('personal pages filter guide history and links without changing the directory', async () => {
