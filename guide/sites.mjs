@@ -186,6 +186,24 @@ export const sites = {
     topic('#/guide', '论坛需要登录吗？', 'How do I sign in to the forum?', '论坛登录|论坛账号|论坛指南|如何使用 UniGun 登录论坛|how do i log into the forum with UniGun|论坛本机身份|论坛怎么用|forum guide|forum account|forum login',
       '看帖不用登录。发帖、回复或点赞时，可以在当前浏览器设置昵称，也可以用 UniGun 登录。清除浏览器数据后可能无法再管理本机身份的帖子。',
       'Read without signing in. To post, reply or like, choose a nickname in this browser or sign in with UniGun. Clearing browser data can remove access to your local posts.')),
+  id: site('Hachile ID', '#375c91', 'identityBadge',
+    '翻看五张身份卡，区分个人账号、社群身份和机器人。选中一张卡片，就能复制 QQ 号或打开对应网站。',
+    'Explore five identity cards for personal accounts, community roles and bots. Choose a card to copy its QQ number or visit its website.',
+    topic('#gunpowder', '怎么找到 Gunpowder 的个人号？', 'Which card is for Gunpowder’s personal account?', 'Gunpowder 主号|个人身份卡|怎么复制 QQ 号|复制QQ号码|个人账号|分享身份卡|personal QQ|copy a QQ number|share an identity card',
+      'Gunpowder 是个人号。选中这张卡可以复制 QQ 号。把卡片链接发给朋友，对方就能直接打开这张卡。',
+      'Gunpowder is the personal account. Select the card to copy its QQ number. Share the card link to let someone open it directly.'),
+    topic('#gpddev', '开发项目用哪个账号？', 'Which account is for development?', 'GPDdev|开发号|开发者身份|开发者账号|developer card|developer account',
+      '开发账号是 GPDdev。点开开发号的卡片，复制 QQ 号或访问项目网站。',
+      'GPDdev is the developer account. Open the card to copy its QQ number or visit the project site.'),
+    topic('#tjai', '怎么联系同济 AI 群管理员？', 'How can I reach the Tongji AI group admin?', '管理员账号|同济AI管理员|TJAI Admin|group admin card',
+      '选 TJAI Admin。这张卡片上是同济 AI 大模型交流群管理员的联系方式，加入群聊请去同济 AI 社群官网找群号。',
+      'Choose TJAI Admin to contact the group administrator. For group numbers, visit the Tongji AI community website.'),
+    topic('#hachile', '哪个是 Hachile 官方机器人？', 'Which bot is the official Hachile account?', 'Hachile Bot|官方QQ机器人|官方机器人账号|official bot',
+      'Hachile Bot 是站点的官方 QQ 机器人。选中它的卡片就能复制号码。',
+      'Hachile Bot is the official QQ bot. Select its card to copy the number.'),
+    topic('#xiaowu', '小五是做什么的？', 'What does Xiao Wu do?', '小五|社群管理机器人|群管机器人|Xiao Wu|Xiaowu|moderation bot',
+      '小五协助管理部分 QQ 群。要找它的账号，打开小五的卡片并复制号码。',
+      'Xiao Wu helps moderate some QQ groups. Select the Xiao Wu card to copy its account number.')),
   home: site('Gunpowder Central', '#167972', 'headphones',
     '这里是 Gunpowder 的个人主页，可以了解他的兴趣、项目和社群，也可以给他留言。',
     'Explore Gunpowder’s work, interests and communities, or read the latest messages from Hachile Forum.',
@@ -570,7 +588,7 @@ export const byOrigin = new Map(Object.keys(sites).map(id => ['https://' + hostF
 // Match the UniGun student directory without deleting shared history from other sites.
 const studentSites = new Set(['unigun', 'events', 'tools', 'team', 'opp', 'club', 'lost', 'room',
   'tjfood', 'relay', 'muscle', 'ai', 'tjsim', 'vote', 'ideas', 'bench', 'tjwild', 'ghc', 'tj']);
-const profilePages = new Set(['home', '2', '3', 'terminal']);
+const profilePages = new Set(['home', 'id', '2', '3', 'terminal']);
 export const directoryPages = new Set(['site', 'status', 'groups', 'graph']);
 export const hiddenSites = new Set(['sky', 'cloud', 'pony', 'ponylonia', 'furpony', 'bronymap', 'gallery']);
 const separateSites = new Set(['cloudsdale', ...hiddenSites]);

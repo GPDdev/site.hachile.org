@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.3" src="https://img.shields.io/badge/version-2.3-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.4" src="https://img.shields.io/badge/version-2.4-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
 
 [翻看明信片](https://site.hachile.org/)　[写在背面](https://site.hachile.org/#purpose)　[站点索引](https://site.hachile.org/#directory)
 
@@ -17,10 +17,10 @@
 从上海的像素车站出发，翻看五张介绍个人网站的插画明信片。选一枚邮票或按左右方向键切换场景，手机上也可以左右滑动。点画面上的车票即可访问原站。
 
 - **写在背面**　读一封给访客的信，看看 Hachile 这个名字的由来。
-- **站点索引**　按四个分类浏览，或按名称、域名和简介搜索全部 48 个公开入口。
+- **站点索引**　按四个分类浏览，或按名称、域名和简介搜索全部 49 个公开入口。
 - **更新日志**　展开后显示最近五次更新，更早的记录保留在内层折叠区。运行情况由 [Status](https://status.hachile.org/) 提供。
 
-全站共收录 55 个站点。目录在原位置用纯文字标记隐藏的站点数量，保留总计。新增或调整隐藏项时，同步检查 `_data/hidden-sites.json` 中用于巡检的域名和 `data-hidden-count` 计数。隐藏条目不生成链接，也不能从目录的站内助手中打开。
+全站共收录 56 个站点。目录在原位置用纯文字标记隐藏的站点数量，保留总计。新增或调整隐藏项时，同步检查 `_data/hidden-sites.json` 中用于巡检的域名和 `data-hidden-count` 计数。隐藏条目不生成链接，也不能从目录的站内助手中打开。
 
 静态页面使用本地插画和字体，遵循系统的减少动态效果偏好。关闭 JavaScript 时，五张明信片和四组链接依次排列，仍可阅读、访问和展开日志。
 
@@ -54,6 +54,8 @@ python -m http.server 8000
 发布前检查手机、平板与桌面布局，确认插画加载、邮票切换、站点搜索、键盘导航、历史记录及无脚本浏览可用。GitHub Pages 从 `main` 分支根目录发布。
 
 ### Hachi 站点助手
+
+在「认识我」里打开 [Hachile ID](https://id.hachile.org/)，可以翻看五张身份卡。Hachi 在这个站点佩戴名牌，可直接定位到指定卡片。打开助手给出的本站链接时，当前语言和卡片锚点都会保留。
 
 在 Site 或 Home 问 Hachi 怎么申请友链、在哪里留言、如何反馈问题或使用 UniGun 登录，助手会给出 [Hachile Forum](https://forum.hachile.org/) 的对应分区或指南。论坛本身不加载 Hachi。从门户或 Home 打开 Hachi 提供的 Home 链接时，会保留八种语言对应的路径和手机版路径。助手的对话使用中文或英语。
 

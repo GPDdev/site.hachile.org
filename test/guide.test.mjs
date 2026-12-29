@@ -33,7 +33,7 @@ test('Site and Home direct visitors to the right forum board or the archive', as
     ['自由讨论', 'forum chat', '#/board/chat'],
     ['论坛登录', 'forum guide', '#/guide'],
   ];
-  for (const id of ['home', 'site']) {
+  for (const id of ['home', 'id', 'site']) {
     for (const [zh, en, path] of cases) {
       for (const [lang, q] of [zh, en].entries()) {
         const result = await answer(q, { id, lang });
@@ -59,6 +59,21 @@ test('personal pages filter guide history and links without changing the directo
     assert.equal((await answer('博客', {id})).subject, 'blog');
   }
   assert.equal((await answer('gallery', {id: 'sky'})).subject, 'gallery');
+});
+
+test('identity cards link to the correct profile in both languages', async () => {
+  for (const [fragment, zh, en] of [
+    ['gunpowder', 'Gunpowder 主号', 'personal QQ'],
+    ['gpddev', '开发号', 'developer account'],
+    ['tjai', '同济AI管理员', 'TJAI Admin'],
+    ['hachile', '官方QQ机器人', 'Hachile Bot'],
+    ['xiaowu', '小五', 'Xiao Wu']
+  ]) {
+    for (const lang of [0, 1]) {
+      const reply = await answer(lang ? en : zh, {id: 'id', lang});
+      assert.equal(reply.sources[0]?.url, 'https://id.hachile.org/#' + fragment);
+    }
+  }
 });
 
 test('public directories only link to the Cloudsdale homepage', async () => {

@@ -82,6 +82,10 @@ function draw() {
           /^\/(?:m\/)?(?:(?:fz|en|ja|ko|de|fr|it)\/)?$/.test(page)) {
         url.pathname = page;
       }
+      if (id === 'id' && url.origin === 'https://id.hachile.org' && url.pathname === '/' &&
+          /^\/(?:(?:fz|en|ja|ko|de|fr|it)\/)?$/.test(page)) {
+        url.pathname = page;
+      }
       link.href = url.href;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
