@@ -28,7 +28,7 @@ const gear = {
   desktop: '<rect x="25" y="4" width="30" height="19" rx="3" fill="#c9d5fb"/><path d="M28 7H52V19H28Z" stroke="none" fill="currentColor"/><path d="M30 17L37 11 43 15 49 10" stroke="white" fill="none"/><path d="M35 26H45"/>',
   flag: '<path d="M30 23V4" stroke-width="4"/><path d="M31 5Q40 0 47 6Q52 10 60 6V17Q52 21 46 17Q38 13 31 17Z" fill="currentColor"/><path d="M39 8V13M48 11V16" stroke="white"/>',
   conductor: '<path d="M18 15L22 7 40 3 58 7 62 15 56 21H24Z" fill="currentColor"/><path fill="#182843" d="M22 18H58Q55 26 40 26Q25 26 22 18Z"/><path d="M25 16H55" stroke="#ffce54"/><circle cx="40" cy="10" r="3" fill="#ffce54" stroke="none"/>',
-  postcard: '<g transform="rotate(-10 40 15)"><rect x="24" y="4" width="32" height="20" rx="2" fill="#fff1ca"/><path d="m25 6 15 11L55 6M25 23l10-9m10 0 10 9" fill="none"/><circle cx="40" cy="16" r="3" fill="#dc6449"/></g>',
+  rooftopCat: '<path d="M25 22 26 4 35 10Q40 8 45 10L54 4 55 22Q40 28 25 22Z" fill="#ffba64"/><path d="M30 16q2 3 5 0m10 0q2 3 5 0M39 19h2M39 10v3" fill="none"/>',
   compass: '<circle cx="40" cy="15" r="12" fill="white"/><path d="M33 22L37 12 47 8 43 18Z" fill="#f78a68"/><path d="M33 22L37 12 43 18Z" fill="#6b91fa" stroke="none"/>',
   headphones: '<path d="M7 47V35C7 -4 73 -4 73 35V47" fill="none" stroke-width="5"/><path d="M20 14Q40 0 60 14" stroke="currentColor" stroke-width="6"/>',
   flask: '<path d="M35 5H45V12L54 24Q55 28 51 28H29Q25 28 26 24L35 12Z" fill="#fff"/><path d="M30 24L34 18 47 18 51 24Z" fill="#55dfba" stroke="none"/><circle cx="53" cy="9" r="3" fill="#7fffd9"/>',

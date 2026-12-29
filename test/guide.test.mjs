@@ -88,8 +88,24 @@ test('public directories only link to the Cloudsdale homepage', async () => {
   }
 });
 
+test('the exhibition only links to public sites and ends with the Status index', () => {
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const data = readFileSync(new URL('../_data/showcase.html', import.meta.url), 'utf8');
+  const scenes = page.match(/<section class="scene"[\s\S]*?<\/section>/g);
+  assert.equal(scenes.length, 7);
+  assert.doesNotMatch(page, /class="site-link"|id="directory"|id="changelog"|type="search"/);
+  assert.equal(page.split('https://status.hachile.org/').length, 2);
+  assert.ok(scenes.at(-1).includes('href="https://status.hachile.org/#directory"'));
+  for (const scene of scenes) {
+    const related = scene.match(/<div class="places">([\s\S]+?)<\/div>/)[1];
+    const sites = [...related.matchAll(/href="([^"]+)"/g)].map(m => new URL(m[1]));
+    assert.equal(new Set(sites.map(url => url.origin)).size, 3);
+    for (const url of sites) assert.ok(data.includes('class="site-link" href="' + url.origin + '/"'), url.href);
+  }
+});
+
 test('the directory defines the allowed origins, with a unique costume for each', () => {
-  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../_data/showcase.html', import.meta.url), 'utf8');
   const origins = [...html.matchAll(/class="site-link" href="(.*?)"/g)].map(match => new URL(match[1]).origin);
   const hidden = Object.keys(JSON.parse(readFileSync(new URL('../_data/hidden-sites.json', import.meta.url))));
   assert.deepEqual(new Set(hidden), hiddenSites);
@@ -110,7 +126,8 @@ test('the directory defines the allowed origins, with a unique costume for each'
   }
   assert.equal(costumes.size, byOrigin.size);
   const hash = createHash('sha384').update(readFileSync(new URL('../guide/embed-v1.js', import.meta.url), 'utf8').replaceAll('\r\n', '\n')).digest('base64');
-  assert.ok(html.includes('integrity="sha384-' + hash + '"'));
+  const page = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.ok(page.includes('integrity="sha384-' + hash + '"'));
 });
 
 test('all bilingual suggested questions resolve to their own topic', async () => {
