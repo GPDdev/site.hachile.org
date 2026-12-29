@@ -85,7 +85,28 @@
 
   // Native snapping can undo a slow, deliberate swipe shorter than half a screen.
   // Keep the drag native and only guide the landing on single-screen chapters.
-  let swipe;
+  let swipe, landing, settleTimer;
+  function cancelLanding() {
+    clearTimeout(settleTimer);
+    landing = null;
+  }
+  function finishLanding() {
+    const dest = landing;
+    cancelLanding();
+    if (dest && Math.abs(dest.getBoundingClientRect().top) > 1) {
+      dest.scrollIntoView({ behavior: "instant" });
+    }
+  }
+  function waitForIdle() {
+    if (!landing) return;
+    clearTimeout(settleTimer);
+    settleTimer = setTimeout(finishLanding, 120);
+  }
+  window.addEventListener("scrollend", finishLanding);
+  window.addEventListener("scroll", waitForIdle, { passive: true });
+  for (const type of ["pointerdown", "keydown", "wheel", "resize"]) {
+    window.addEventListener(type, cancelLanding, { passive: true });
+  }
   window.addEventListener("touchstart", e => {
     swipe = null;
     if (e.touches.length !== 1 || window.visualViewport?.scale > 1.01) return;
@@ -103,8 +124,13 @@
     if (Math.abs(dy) < Math.min(innerHeight * .16, 98) ||
         Math.abs(dy) < Math.abs(start.x - finger.clientX) * 1.3) return;
     const dest = sections[start.index + Math.sign(dy)];
-    if (dest && dest.offsetHeight <= innerHeight + 2) {
+    if (!dest || dest.offsetHeight > innerHeight + 2) return;
+    if (motion && !reduce.matches) {
       requestAnimationFrame(() => dest.scrollIntoView());
+    } else {
+      // An instant jump during native momentum can skip a second chapter.
+      landing = dest;
+      waitForIdle();
     }
   }, { passive: true });
 
