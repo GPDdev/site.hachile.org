@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.4.1" src="https://img.shields.io/badge/version-2.4.1-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.4.2" src="https://img.shields.io/badge/version-2.4.2-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
 
 [开始漫游](https://site.hachile.org/)　[完整站点索引](https://status.hachile.org/#directory)　[更新日志](https://status.hachile.org/#changelog)
 
@@ -16,7 +16,7 @@
 
 一只橘猫在上海的屋顶醒来，午夜时分睡在望远镜旁。跟着它从早到晚，逛七幅插画里的校园、书房、列车、咖啡店和工作台。每一幕都通向三个相关站点。
 
-滚轮、触屏上下滑动、方向键和 Page Up / Page Down 都能翻页。点右边的圆点可以直达某一幕，右上角可以暂停动画。使用系统的减少动态效果设置时，动画默认暂停。关闭脚本也能滚动浏览和打开所有展品。
+滚轮、触屏上下滑动、方向键和 Page Up / Page Down 都能翻页。手机上单指慢滑一小段也能翻页。放大文字后，超过一屏的章节可以逐行滚动阅读。点右边的圆点可以直达某一幕，右上角可以暂停动画。使用系统的减少动态效果设置时，动画默认暂停。关闭脚本也能滚动浏览和打开所有展品。
 
 最后一幕通往 [Status 的完整目录](https://status.hachile.org/#directory)。站点搜索、运行状态、自述全文和历次更新都在 Status 查看。
 

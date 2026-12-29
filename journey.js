@@ -83,6 +83,31 @@
     sections[current + dir].scrollIntoView();
   }, { passive: false });
 
+  // Native snapping can undo a slow, deliberate swipe shorter than half a screen.
+  // Keep the drag native and only guide the landing on single-screen chapters.
+  let swipe;
+  window.addEventListener("touchstart", e => {
+    swipe = null;
+    if (e.touches.length !== 1 || window.visualViewport?.scale > 1.01) return;
+    const rect = sections[current].getBoundingClientRect();
+    if (Math.abs(rect.top) > 2 || rect.height > innerHeight + 2) return;
+    swipe = { index: current, x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+  window.addEventListener("touchcancel", () => { swipe = null; });
+  window.addEventListener("touchend", e => {
+    const start = swipe;
+    swipe = null;
+    if (!start || e.touches.length || !window.getSelection()?.isCollapsed) return;
+    const finger = e.changedTouches[0];
+    const dy = start.y - finger.clientY;
+    if (Math.abs(dy) < Math.min(innerHeight * .16, 98) ||
+        Math.abs(dy) < Math.abs(start.x - finger.clientX) * 1.3) return;
+    const dest = sections[start.index + Math.sign(dy)];
+    if (dest && dest.offsetHeight <= innerHeight + 2) {
+      requestAnimationFrame(() => dest.scrollIntoView());
+    }
+  }, { passive: true });
+
   window.addEventListener("keydown", e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
     const dir = {ArrowDown:1, PageDown:1, ArrowUp:-1, PageUp:-1}[e.key];
