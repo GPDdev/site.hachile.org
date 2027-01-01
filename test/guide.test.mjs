@@ -181,6 +181,7 @@ test('Site and Home distinguish the nationwide directory from the Shanghai archi
   for (const id of ['site', 'home']) {
     for (const [zh, en, expected] of [
       ['区划图志', 'Hachile Atlas', [/跨城.*全国/, /across cities.*name or code/]],
+      ['卫星图', 'satellite imagery', [/卫星影像.*虚线/, /Satellite.*Dashed/]],
       ['港澳台收录到哪一级？', 'Hong Kong districts', [/香港、澳门和台湾/, /Hong Kong, Macao and Taiwan/]],
       ['上海自然村', 'Shanghai planning documents', [/上海.*部分乡村档案/, /Shanghai.*selected village archives/]],
     ]) {
