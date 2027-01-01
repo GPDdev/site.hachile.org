@@ -99,7 +99,7 @@ test('the exhibition only links to public sites and ends with the Status index',
   const groups = [
     ['1','2','3','id','campus','cv','research','blog','dev','chat','os','terminal','museum','old'],
     ['unigun','events','tools','team','opp','club','lost','room','tjfood','relay','muscle','ai','vote','ideas','bench','tjwild','ghc','tj','tjsim','maywind'],
-    ['forum','groups','graph','friends','mail','news','build','bot'],
+    ['forum','groups','graph','friends','mail','news','map','build','bot'],
   ];
   assert.equal(scenes.length, 3);
   assert.doesNotMatch(page, /class="site-link"|id="directory"|id="changelog"|type="search"/);
@@ -175,6 +175,16 @@ test('paraphrases and cross-site followups keep their subject and language', asy
   assert.equal((await exchange('dev', '链接呢')).sources[0].url, paper.sources[0].url);
   assert.match((await exchange('bronymap', '别人能看到我的精确位置吗？')).text, /原始选点/);
   assert.doesNotMatch((await answer('我叫什么', { id: 'home' })).text, /小七/);
+});
+
+test('Site and Home find the Shanghai atlas by either name', async () => {
+  for (const id of ['site', 'home']) {
+    for (const [lang, question] of ['区划图志', 'Hachile Atlas'].entries()) {
+      const result = await answer(question, { id, lang });
+      assert.equal(result.sources[0]?.url, 'https://map.hachile.org/');
+      assert.match(result.text, lang ? /Shanghai/ : /上海/);
+    }
+  }
 });
 
 test('Graph explains the overlap threshold and links to participation controls', async () => {

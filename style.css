@@ -139,6 +139,7 @@ h2 { margin: .1em 0 .18em -.045em; font: 600 clamp(60px,min(5.65vw,10vh),123px)/
     linear-gradient(90deg,#041d1dec,#061f1ed6 32%,#041e1bbf 57%,transparent 75%);
 }
 #observatory { --x: 69%; --base: #101731; --accent: #ffdd98; }
+#observatory .places { grid-template-columns: repeat(3,minmax(0,1fr)); }
 #observatory .next svg { rotate: 180deg; }
 #observatory .all { width: fit-content; }
 @media (max-width: 1160px) {
