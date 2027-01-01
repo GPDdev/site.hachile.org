@@ -177,12 +177,18 @@ test('paraphrases and cross-site followups keep their subject and language', asy
   assert.doesNotMatch((await answer('我叫什么', { id: 'home' })).text, /小七/);
 });
 
-test('Site and Home find the Shanghai atlas by either name', async () => {
+test('Site and Home distinguish the nationwide directory from the Shanghai archives', async () => {
   for (const id of ['site', 'home']) {
-    for (const [lang, question] of ['区划图志', 'Hachile Atlas'].entries()) {
-      const result = await answer(question, { id, lang });
-      assert.equal(result.sources[0]?.url, 'https://map.hachile.org/');
-      assert.match(result.text, lang ? /Shanghai/ : /上海/);
+    for (const [zh, en, expected] of [
+      ['区划图志', 'Hachile Atlas', [/跨城.*全国/, /across cities.*name or code/]],
+      ['港澳台收录到哪一级？', 'Hong Kong districts', [/香港、澳门和台湾/, /Hong Kong, Macao and Taiwan/]],
+      ['上海自然村', 'Shanghai planning documents', [/上海.*部分乡村档案/, /Shanghai.*selected village archives/]],
+    ]) {
+      for (const [lang, question] of [zh, en].entries()) {
+        const result = await answer(question, { id, lang });
+        assert.equal(result.sources[0]?.url, 'https://map.hachile.org/');
+        assert.match(result.text, expected[lang]);
+      }
     }
   }
 });

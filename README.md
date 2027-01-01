@@ -1,6 +1,6 @@
 # The Hachile Project
 
-<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.5" src="https://img.shields.io/badge/version-2.5-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
+<div align="center"><img alt="Checks: browser verified" src="https://img.shields.io/badge/checks-browser%20verified-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 2.5.1" src="https://img.shields.io/badge/version-2.5.1-lightgrey"><img alt="Language: HTML, CSS and JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JS-orange"></div>
 
 [开始漫游](https://site.hachile.org/)　[完整站点索引](https://status.hachile.org/#directory)　[更新日志](https://status.hachile.org/#changelog)
 
@@ -24,7 +24,7 @@
 
 滚轮、触屏上下滑动、方向键和 Page Up / Page Down 都能翻页。手机上单指慢滑一小段也能翻页。放大文字后，超过一屏的章节可以逐行滚动阅读。点右边的圆点可以直达某一幕，右上角可以暂停动画。使用系统的减少动态效果设置时，动画默认暂停。关闭脚本也能滚动浏览和打开所有展品。
 
-[区划图志](https://map.hachile.org/) 从上海开始，收录全市 16 个区的街镇、村居名录和规划资料。部分行政村还可查到自然村和村民小组记录。
+[区划图志](https://map.hachile.org/) 支持切换城市，也可以按地名或代码跨城查询全国各地的街道、乡镇和村居。港澳台按当地公开资料分层收录。上海另有规划资料和部分乡村档案，可以查找部分自然村和村民小组。
 
 最后一幕通往 [Status 的完整目录](https://status.hachile.org/#directory)。站点搜索、运行状态、自述全文和历次更新都在 Status 查看。
 
